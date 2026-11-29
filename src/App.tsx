@@ -393,26 +393,54 @@ export default function App() {
               </div>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 {lang === 'zh'
-                  ? '切换下方作品，查看其「包含内容、架构思想、适用场景与突破性」并直接交互'
-                  : 'Select a work to inspect its contents, architecture, use cases, and breakthrough'}
+                  ? '单列纵向选择下方作品，在舞台中查看「包含内容、架构思想、适用场景与突破性」并直接交互'
+                  : 'Select a work row below to inspect its contents, architecture, scenarios, and interact live'}
               </p>
             </div>
 
-            {/* Pill Selector: Horizontal swipe on mobile, wrapped pills on desktop */}
-            <div className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
+            {/* Single-Column Vertical Selector: one case per row downward */}
+            <div className="flex flex-col gap-2.5">
               {VISUAL_SHOWCASES.map((item) => {
                 const isActive = item.id === activeStage.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => setActiveStageId(item.id)}
-                    className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`w-full text-left px-4 sm:px-5 py-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 sm:gap-4 ${
                       isActive
-                        ? 'theme-accent-bg shadow-md'
-                        : 'bg-slate-200/70 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+                        ? 'border-cyan-500/80 bg-cyan-500/12 dark:bg-cyan-500/15 shadow-md'
+                        : 'border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] hover:border-cyan-500/40 hover:bg-slate-100/80 dark:hover:bg-white/[0.06]'
                     }`}
                   >
-                    {t(item.title)}
+                    <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                      <span
+                        className={`text-xs font-mono shrink-0 ${
+                          isActive
+                            ? 'text-cyan-600 dark:text-cyan-300 font-semibold'
+                            : 'text-slate-400'
+                        }`}
+                      >
+                        {t(item.tag)}
+                      </span>
+                      <span className="text-sm sm:text-base font-semibold truncate">
+                        {t(item.title)}
+                      </span>
+                    </div>
+                    <span
+                      className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap ${
+                        isActive
+                          ? 'theme-accent-bg'
+                          : 'bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      {isActive
+                        ? lang === 'zh'
+                          ? '当前展示'
+                          : 'Active'
+                        : lang === 'zh'
+                        ? '点击查看'
+                        : 'View'}
+                    </span>
                   </button>
                 );
               })}
