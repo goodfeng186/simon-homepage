@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import {
   ArrowDown,
   ArrowRight,
@@ -24,8 +25,18 @@ import {
   XiaohongshuIcon,
 } from './components/BrandLogos';
 import { ImpactCharts } from './components/ImpactCharts';
+import { PlanCover } from './components/PlanCover';
 import { PlanReadingPage } from './components/PlanReadingPage';
 import { TeamResearchPage } from './components/TeamResearchPage';
+import { readPlanChapter } from './data/planChapters';
+import {
+  Magnetic,
+  prefersReducedMotion,
+  pulseElement,
+  runViewTransition,
+  scrollElementIntoCenter,
+  scrollPageTo,
+} from './lib/motion';
 import {
   CORE_PHILOSOPHY,
   CREATOR_PLATFORMS,
@@ -39,8 +50,9 @@ import {
 } from './data/profile';
 
 function readRoute(): 'home' | 'team' | 'plan' {
-  if (window.location.hash === '#/team') return 'team';
-  if (window.location.hash === '#/plan') return 'plan';
+  const hash = window.location.hash;
+  if (hash === '#/team') return 'team';
+  if (hash.startsWith('#/plan')) return 'plan';
   return 'home';
 }
 
@@ -84,33 +96,6 @@ function DemoFrame({ src, title, caption }: { src: string; title: string; captio
   );
 }
 
-function PlanCover({ lang }: { lang: Lang }) {
-  return (
-    <div className="relative aspect-[16/10] sm:aspect-video overflow-hidden bg-[#071018]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(6,182,212,0.22),transparent_42%),radial-gradient(circle_at_88%_80%,rgba(245,158,11,0.12),transparent_36%)]" />
-      <div className="absolute inset-5 sm:inset-8 rounded-2xl border border-cyan-400/35" />
-      <div className="absolute inset-7 sm:inset-10 rounded-2xl border border-white/10 translate-x-1.5 translate-y-1.5" />
-      <div className="relative flex h-full flex-col justify-between p-8 sm:p-12">
-        <div className="font-mono text-[11px] tracking-[0.22em] text-cyan-300">
-          {lang === 'zh' ? '公开阅读' : 'PUBLIC READING'}
-        </div>
-        <div className="space-y-2">
-          <div className="font-mono text-xs text-amber-400">06</div>
-          <div className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
-            {lang === 'zh' ? '零缺陷策划书' : 'Zero-Defect Plan'}
-          </div>
-          <div className="text-sm text-slate-300 sm:text-lg">
-            {lang === 'zh' ? '全程零缺陷作战白皮书' : 'End-to-End Zero-Defect Campaign Paper'}
-          </div>
-        </div>
-        <div className="font-mono text-[11px] text-slate-400 sm:text-xs">
-          {lang === 'zh' ? '理念 · 模型 · 数据 · 运作 · 案例' : 'Belief · Model · Data · Operating system · Cases'}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export type ThemeMode = 'black' | 'blue' | 'orange' | 'light';
 
 const THEMES: { id: ThemeMode; label: { zh: string; en: string }; swatch: string }[] = [
@@ -124,6 +109,8 @@ export default function App() {
   const [lang, setLang] = useState<Lang>('zh');
   const [theme, setTheme] = useState<ThemeMode>('black');
   const [route, setRoute] = useState<'home' | 'team' | 'plan'>(readRoute);
+  const [planChapter, setPlanChapter] = useState<string | null>(() => readPlanChapter());
+  const transitionLock = useRef(false);
   const [modalDemo, setModalDemo] = useState<VisualShowcaseItem | null>(null);
   const [sysGallery, setSysGallery] = useState<{
     title: string;
@@ -138,11 +125,14 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     const onHashChange = () => {
       const hash = window.location.hash;
       setRoute(readRoute());
+      setPlanChapter(readPlanChapter());
+      if (transitionLock.current) return;
       if (hash === '#/team' || hash === '#/plan' || hash === '#/' || hash === '' || hash === '#') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -155,12 +145,41 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const openPlan = (chapter?: string) => {
+    const hash = chapter ? `#/plan/${chapter}` : '#/plan';
+    transitionLock.current = true;
+    runViewTransition(() => {
+      flushSync(() => {
+        window.location.hash = hash;
+        setRoute('plan');
+        setPlanChapter(chapter ?? null);
+      });
+      scrollPageTo(0);
+    }).finally(() => {
+      if (!chapter) scrollPageTo(0);
+      transitionLock.current = false;
+    });
+  };
+
   const backToWorks = () => {
-    setRoute('home');
-    window.location.hash = '#stage';
-    window.setTimeout(() => {
-      document.getElementById('stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
+    transitionLock.current = true;
+    const focusCard = () => {
+      const card = document.getElementById('work-zero-defect-plan');
+      if (!card) return;
+      scrollElementIntoCenter(card);
+      pulseElement(card);
+    };
+    runViewTransition(() => {
+      flushSync(() => {
+        setRoute('home');
+        setPlanChapter(null);
+        window.location.hash = '#work-zero-defect-plan';
+      });
+      focusCard();
+    }).finally(() => {
+      focusCard();
+      transitionLock.current = false;
+    });
   };
 
   const t = (obj: { zh: string; en: string }) => obj[lang];
@@ -279,7 +298,7 @@ export default function App() {
       {route === 'team' ? (
         <TeamResearchPage lang={lang} onBack={() => navigate('home')} />
       ) : route === 'plan' ? (
-        <PlanReadingPage lang={lang} onBack={backToWorks} />
+        <PlanReadingPage lang={lang} chapter={planChapter} onBack={backToWorks} />
       ) : (
         <main>
           {/* 01 · HERO: 「质量扫地僧」禅意与制造主视觉 */}
@@ -439,12 +458,12 @@ export default function App() {
                 </h2>
                 <p className="max-w-3xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                   {lang === 'zh'
-                    ? '按质量、成本与效率、体系覆盖来看。每一列是改善前到改善后，再加一句这些数字落在哪件作品上。'
-                    : 'Quality, cost and efficiency, and system coverage. Each row is a before-to-after result, plus the work that number belongs to.'}
+                    ? '有前后数字的做成对比，只有变化幅度的不补基数，规模单独看。点一项，跳到对应作品；说明写在每一项上。'
+                    : 'Pairs show before and after. A change with no baseline stays one-way. Coverage is scale. Select a metric to jump to its work; each note sits on that metric.'}
                 </p>
               </div>
 
-              <ImpactCharts lang={lang} />
+              <ImpactCharts key={lang} lang={lang} />
             </div>
           </section>
 
@@ -468,17 +487,11 @@ export default function App() {
               {VISUAL_SHOWCASES.map((item) => (
                 <article
                   key={item.id}
-                  className="overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0b101b] shadow-xl"
+                  id={`work-${item.id}`}
+                  className="work-card scroll-mt-28 overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0b101b] shadow-xl"
                 >
                   {item.kind === 'read' ? (
-                    <button
-                      type="button"
-                      onClick={() => navigate('plan')}
-                      className="block w-full cursor-pointer text-left"
-                      aria-label={lang === 'zh' ? '阅读零缺陷策划书' : 'Read the zero-defect plan'}
-                    >
-                      <PlanCover lang={lang} />
-                    </button>
+                    <PlanCover lang={lang} onOpen={openPlan} />
                   ) : (
                     <DemoFrame
                       src={item.url}
@@ -490,18 +503,28 @@ export default function App() {
                   <div className="space-y-4 border-t border-slate-200 dark:border-white/10 p-4 sm:p-8">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0 space-y-1">
-                        <div className="font-mono text-xs text-cyan-600 dark:text-cyan-400">{t(item.tag)}</div>
-                        <h3 className="text-lg font-bold sm:text-2xl">{t(item.title)}</h3>
+                        <div className="font-mono text-xs text-cyan-600 dark:text-cyan-400">
+                          {item.kind === 'read'
+                            ? lang === 'zh'
+                              ? '06 · 公开阅读'
+                              : '06 · Public reading'
+                            : t(item.tag)}
+                        </div>
+                        {item.kind !== 'read' && (
+                          <h3 className="text-lg font-bold sm:text-2xl">{t(item.title)}</h3>
+                        )}
                       </div>
                       {item.kind === 'read' ? (
-                        <button
-                          type="button"
-                          onClick={() => navigate('plan')}
-                          className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold theme-accent-bg cursor-pointer"
-                        >
-                          <BookOpen className="h-3.5 w-3.5" />
-                          {lang === 'zh' ? '阅读全文' : 'Read'}
-                        </button>
+                        <Magnetic max={8} className="w-full sm:w-auto">
+                          <button
+                            type="button"
+                            onClick={() => openPlan()}
+                            className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold theme-accent-bg cursor-pointer"
+                          >
+                            <BookOpen className="h-3.5 w-3.5" />
+                            {lang === 'zh' ? '阅读全文' : 'Read'}
+                          </button>
+                        </Magnetic>
                       ) : (
                         <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
                           <button

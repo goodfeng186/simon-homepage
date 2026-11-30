@@ -97,17 +97,28 @@ export const CREDENTIALS_SHORT = [
   { year: '2024', name: { zh: 'ISO / QC080000 / RBA 内审员', en: 'ISO / QC080000 / RBA Auditor' } },
 ];
 
+export type ImpactKind = 'pair' | 'delta' | 'scale' | 'count';
+
 export interface ImpactMetric {
+  id: string;
   label: BiText;
   before?: BiText;
   after: BiText;
   note?: BiText;
+  kind: ImpactKind;
+  /** Work card this metric scrolls to. Not a claim that the demo alone produced the figure. */
+  workId: string;
+  attribution: BiText;
+  /** Display split of an existing scale figure. No new quantities. */
+  parts?: { value: BiText; unit: BiText }[];
 }
 
 export interface ImpactDimension {
   code: string;
   title: BiText;
+  /** Kept as source wording. Rendered on the individual metrics, not as one shared footnote. */
   meaning: BiText;
+  layout: 'split' | 'trio' | 'coverage';
   metrics: ImpactMetric[];
 }
 
@@ -115,68 +126,142 @@ export const IMPACT_DIMENSIONS: ImpactDimension[] = [
   {
     code: '01',
     title: { zh: '质量', en: 'Quality' },
+    layout: 'split',
     meaning: {
       zh: '3D 检验地图和 SAB 分级防呆把逃逸挡在工位上；AI 文件评审让文件原因造成的质量问题下降约 65%，一线漏检率下降约 40%。',
       en: 'The 3D inspection map and SAB poka-yoke catch escapes at the station. AI document review cuts document-caused quality issues by about 65% and the frontline miss rate by about 40%.',
     },
     metrics: [
       {
+        id: 'response-rate',
+        kind: 'pair',
+        workId: 'zero-defect-plan',
         label: { zh: '问题回复率', en: 'Issue response rate' },
         before: { zh: '5%', en: '5%' },
         after: { zh: '95%', en: '95%' },
+        attribution: {
+          zh: '白皮书写明，行动源于初期简单的「回复率」攻坚，并要求「有反应必回复」。公开页保留的前后数字是 5% 到 95%。',
+          en: 'The paper says the campaign began as a straightforward push on response rate, and that every issue raised must get a reply. The public before-and-after figures are 5% to 95%.',
+        },
       },
       {
+        id: 'closure-rate',
+        kind: 'pair',
+        workId: 'zero-defect-plan',
         label: { zh: '闭环率', en: 'Closure rate' },
         before: { zh: '0%', en: '0%' },
         after: { zh: '75%', en: '75%' },
+        attribution: {
+          zh: '策划书把「有追究必闭环」写成纲领，对策要经过有效性验证后再落地。公开页保留的前后数字是 0% 到 75%。',
+          en: 'The plan writes “what is traced must close” into the program: a fix is verified, then it lands. The public before-and-after figures are 0% to 75%.',
+        },
       },
-      { label: { zh: '同类复发率', en: 'Repeat-issue rate' }, after: { zh: '下降 45%', en: 'Down 45%' } },
       {
+        id: 'repeat-rate',
+        kind: 'delta',
+        workId: 'sip-3d',
+        label: { zh: '同类复发率', en: 'Repeat-issue rate' },
+        after: { zh: '下降 45%', en: 'Down 45%' },
+        attribution: {
+          zh: '质量这组说明里，3D 检验地图和 SAB 分级防呆把逃逸挡在工位上。同类复发率公开给出的是下降 45%，没有单独的改善前基数。',
+          en: 'The quality note says the 3D inspection map and SAB poka-yoke keep escapes at the station. The public change for repeat issues is down 45%, with no separate before figure.',
+        },
+      },
+      {
+        id: 'supplier-score',
+        kind: 'pair',
+        workId: 'iqc-arch',
         label: { zh: '国际供方评分', en: 'International supplier score' },
         before: { zh: '75', en: '75' },
         after: { zh: '90', en: '90' },
+        attribution: {
+          zh: '能力跃迁路径里写的是：十年品质管理与欧洲工厂一年驻厂实战，打通欧美客户审核标准，推动国际供方评分从 75 分跃升至 90 分。来料侧可以接着看 IQC 全景；这组分数不是那张演示单独测出来的。',
+          en: 'The career path states it: ten years in quality, including one year in a European plant, aligning US and European audit standards and lifting the international supplier score from 75 to 90. The incoming-quality work beside it is the IQC panorama; that demo is not presented as the measurement of this score.',
+        },
       },
     ],
   },
   {
     code: '02',
     title: { zh: '成本与效率', en: 'Cost & efficiency' },
+    layout: 'trio',
     meaning: {
       zh: 'SIP 自动生成，以及同类把数小时文档工作压到分钟级的工具，缩短了 8D 撰写、文件审核和问题处理的耗时。',
       en: 'SIP auto-generation and similar tools that compress hours of document work into minutes shorten 8D drafting, file review, and the problem-handling cycle.',
     },
     metrics: [
       {
+        id: '8d-drafting',
+        kind: 'pair',
+        workId: 'sip-gen',
         label: { zh: '8D 撰写', en: '8D drafting' },
         before: { zh: '120 分钟', en: '120 min' },
         after: { zh: '15 分钟', en: '15 min' },
         note: { zh: '耗时下降 87.5%', en: 'Time down 87.5%' },
+        attribution: {
+          zh: 'SIP 自动生成，以及同类把数小时文档工作压到分钟级的工具，缩短了 8D 撰写的耗时。公开数字是 120 分钟到 15 分钟，耗时下降 87.5%。',
+          en: 'SIP auto-generation, and similar tools that compress hours of document work into minutes, shorten 8D drafting. The public figures are 120 minutes to 15 minutes, time down 87.5%.',
+        },
       },
       {
+        id: 'doc-review',
+        kind: 'delta',
+        workId: 'qms-neural',
         label: { zh: '文件人工审核工作量', en: 'Manual document-review workload' },
         after: { zh: '下降 80%', en: 'Down 80%' },
+        attribution: {
+          zh: 'AI 文件评审让文件原因造成的质量问题下降约 65%，一线漏检率下降约 40%。本项单独给出的变化是文件人工审核工作量下降 80%。',
+          en: 'AI document review cuts document-caused quality issues by about 65% and the frontline miss rate by about 40%. The change stated for this item itself is manual document-review workload down 80%.',
+        },
       },
       {
+        id: 'cycle-time',
+        kind: 'delta',
+        workId: 'sip-gen',
         label: { zh: '问题处理周期', en: 'Problem-handling cycle' },
         after: { zh: '缩短约 60%', en: 'About 60% shorter' },
+        attribution: {
+          zh: 'SIP 自动生成，以及同类把数小时文档工作压到分钟级的工具，缩短了问题处理的耗时。公开变化是缩短约 60%，页面没有给出改善前基数。',
+          en: 'SIP auto-generation, and similar tools that compress hours of document work into minutes, shorten the problem-handling cycle. The public change is about 60% shorter. This page does not give a before figure.',
+        },
       },
     ],
   },
   {
     code: '03',
     title: { zh: '体系覆盖', en: 'System coverage' },
+    layout: 'coverage',
     meaning: {
       zh: '统一质量数据平台把三地车间收成一套可追溯记录；数字孪生大屏把异常钉在工位上；零缺陷策划书把这套打法写成可执行的纲领。',
       en: 'The quality data platform keeps one traceable record across the sites and lines. The digital-twin screen pins exceptions to stations. The zero-defect plan writes that way of working down as an executable document.',
     },
     metrics: [
       {
+        id: 'coverage-scope',
+        kind: 'scale',
+        workId: 'zero-defect-plan',
         label: { zh: '统一数据范围', en: 'One data scope' },
         after: { zh: '三地 · 24 个车间 · 200 条线体', en: '3 sites · 24 workshops · 200 lines' },
+        parts: [
+          { value: { zh: '三地', en: '3' }, unit: { zh: '', en: 'sites' } },
+          { value: { zh: '24', en: '24' }, unit: { zh: '个车间', en: 'workshops' } },
+          { value: { zh: '200', en: '200' }, unit: { zh: '条线体', en: 'lines' } },
+        ],
+        attribution: {
+          zh: '统一质量数据平台把三地车间收成一套可追溯记录。公开范围就是三地、24 个车间、200 条线体。策划书把这套打法写成可执行的纲领。',
+          en: 'The unified quality data platform keeps one traceable record across the sites and workshops. The public scope is 3 sites, 24 workshops, and 200 lines. The plan writes that way of working down as an executable document.',
+        },
       },
       {
+        id: 'record-count',
+        kind: 'count',
+        workId: 'zero-defect-plan',
         label: { zh: '可追溯记录', en: 'Traceable records' },
         after: { zh: '月均 8,763 条', en: '8,763 records / month' },
+        attribution: {
+          zh: '白皮书数据章写明，平均每月录入 8763 条质量问题记录。本页记为月均 8,763 条，用来表示规模，不是改善前后对比。',
+          en: 'The paper’s data chapter states an average of 8,763 quality-issue records entered each month. This page shows that count as scale, not as a before-and-after.',
+        },
       },
     ],
   },
