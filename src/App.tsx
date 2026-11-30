@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Award,
+  BookOpen,
   Cpu,
   Globe,
   Mail,
@@ -23,19 +24,92 @@ import {
   XiaohongshuIcon,
 } from './components/BrandLogos';
 import { ImpactCharts } from './components/ImpactCharts';
+import { PlanReadingPage } from './components/PlanReadingPage';
 import { TeamResearchPage } from './components/TeamResearchPage';
 import {
   CORE_PHILOSOPHY,
   CREATOR_PLATFORMS,
   CREDENTIALS_SHORT,
   EVOLUTION_PATH,
-  KEY_CONTRIBUTIONS,
   LIVE_SYSTEMS,
   Lang,
   PROFILE,
   VISUAL_SHOWCASES,
   VisualShowcaseItem,
 } from './data/profile';
+
+function readRoute(): 'home' | 'team' | 'plan' {
+  if (window.location.hash === '#/team') return 'team';
+  if (window.location.hash === '#/plan') return 'plan';
+  return 'home';
+}
+
+function DemoFrame({ src, title, caption }: { src: string; title: string; caption: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '280px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="relative aspect-[16/10] sm:aspect-video bg-slate-950">
+      {visible ? (
+        <iframe
+          src={src}
+          title={title}
+          loading="lazy"
+          tabIndex={-1}
+          className="absolute inset-0 w-full h-full border-0 pointer-events-none"
+        />
+      ) : (
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-950 to-cyan-950/40" />
+      )}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 py-2.5 font-mono text-[11px] text-white/80">
+        {caption}
+      </div>
+    </div>
+  );
+}
+
+function PlanCover({ lang }: { lang: Lang }) {
+  return (
+    <div className="relative aspect-[16/10] sm:aspect-video overflow-hidden bg-[#071018]">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(6,182,212,0.22),transparent_42%),radial-gradient(circle_at_88%_80%,rgba(245,158,11,0.12),transparent_36%)]" />
+      <div className="absolute inset-5 sm:inset-8 rounded-2xl border border-cyan-400/35" />
+      <div className="absolute inset-7 sm:inset-10 rounded-2xl border border-white/10 translate-x-1.5 translate-y-1.5" />
+      <div className="relative flex h-full flex-col justify-between p-8 sm:p-12">
+        <div className="font-mono text-[11px] tracking-[0.22em] text-cyan-300">
+          {lang === 'zh' ? '公开阅读' : 'PUBLIC READING'}
+        </div>
+        <div className="space-y-2">
+          <div className="font-mono text-xs text-amber-400">06</div>
+          <div className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            {lang === 'zh' ? '零缺陷策划书' : 'Zero-Defect Plan'}
+          </div>
+          <div className="text-sm text-slate-300 sm:text-lg">
+            {lang === 'zh' ? '全程零缺陷作战白皮书' : 'End-to-End Zero-Defect Campaign Paper'}
+          </div>
+        </div>
+        <div className="font-mono text-[11px] text-slate-400 sm:text-xs">
+          {lang === 'zh' ? '理念 · 模型 · 数据 · 运作 · 案例' : 'Belief · Model · Data · Operating system · Cases'}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export type ThemeMode = 'black' | 'blue' | 'orange' | 'light';
 
@@ -49,18 +123,13 @@ const THEMES: { id: ThemeMode; label: { zh: string; en: string }; swatch: string
 export default function App() {
   const [lang, setLang] = useState<Lang>('zh');
   const [theme, setTheme] = useState<ThemeMode>('black');
-  const [route, setRoute] = useState<'home' | 'team'>(() =>
-    window.location.hash === '#/team' ? 'team' : 'home'
-  );
-  const [activeStageId, setActiveStageId] = useState<string>(VISUAL_SHOWCASES[0].id);
+  const [route, setRoute] = useState<'home' | 'team' | 'plan'>(readRoute);
   const [modalDemo, setModalDemo] = useState<VisualShowcaseItem | null>(null);
   const [sysGallery, setSysGallery] = useState<{
     title: string;
     shots: { src: string; label: { zh: string; en: string } }[];
     idx: number;
   } | null>(null);
-  const [copiedWechat, setCopiedWechat] = useState(false);
-
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
@@ -70,22 +139,31 @@ export default function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setRoute(window.location.hash === '#/team' ? 'team' : 'home');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const hash = window.location.hash;
+      setRoute(readRoute());
+      if (hash === '#/team' || hash === '#/plan' || hash === '#/' || hash === '' || hash === '#') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const navigate = (target: 'home' | 'team') => {
-    window.location.hash = target === 'team' ? '#/team' : '#/';
+  const navigate = (target: 'home' | 'team' | 'plan') => {
+    window.location.hash = target === 'team' ? '#/team' : target === 'plan' ? '#/plan' : '#/';
     setRoute(target);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const backToWorks = () => {
+    setRoute('home');
+    window.location.hash = '#stage';
+    window.setTimeout(() => {
+      document.getElementById('stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
   const t = (obj: { zh: string; en: string }) => obj[lang];
-  const activeStage =
-    VISUAL_SHOWCASES.find((v) => v.id === activeStageId) || VISUAL_SHOWCASES[0];
 
   const renderPlatformIcon = (id: 'douyin' | 'xhs' | 'wechat') => {
     if (id === 'douyin') return <DouyinIcon className="w-8 h-8 shrink-0" />;
@@ -200,6 +278,8 @@ export default function App() {
 
       {route === 'team' ? (
         <TeamResearchPage lang={lang} onBack={() => navigate('home')} />
+      ) : route === 'plan' ? (
+        <PlanReadingPage lang={lang} onBack={backToWorks} />
       ) : (
         <main>
           {/* 01 · HERO: 「质量扫地僧」禅意与制造主视觉 */}
@@ -357,170 +437,99 @@ export default function App() {
                 <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">
                   {lang === 'zh' ? '核心贡献与改善前后量化对比' : 'Core Contributions & Quantified Impact'}
                 </h2>
+                <p className="max-w-3xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                  {lang === 'zh'
+                    ? '按质量、成本与效率、体系覆盖来看。每一列是改善前到改善后，再加一句这些数字落在哪件作品上。'
+                    : 'Quality, cost and efficiency, and system coverage. Each row is a before-to-after result, plus the work that number belongs to.'}
+                </p>
               </div>
 
               <ImpactCharts lang={lang} />
-
-              <div className="grid md:grid-cols-3 gap-6 sm:gap-8 pt-6 border-t border-slate-200 dark:border-white/10">
-                {KEY_CONTRIBUTIONS.map((item, idx) => (
-                  <div key={idx} className="space-y-2">
-                    <div className="text-2xl font-bold font-mono text-cyan-600 dark:text-cyan-400">
-                      {item.metric}
-                    </div>
-                    <div className="text-xs font-mono text-amber-600 dark:text-amber-400">
-                      {t(item.metricSub)}
-                    </div>
-                    <h3 className="text-base font-semibold pt-1">{t(item.title)}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {t(item.desc)}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
           </section>
 
-          {/* 04 · UNIFIED INTERACTIVE STAGE WITH FULL LOGIC EXPLANATION */}
-          <section id="stage" className="scroll-mt-24 md:scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-28 space-y-6 sm:space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
-              <div>
-                <div className="text-xs font-mono uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400 mb-2">
-                  ARCHITECTURE & INTERACTIVE STAGE
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">
-                  {lang === 'zh' ? '数字质量作品与设计逻辑' : 'Visual Works & Design Logic'}
-                </h2>
+          {/* 04 · One self-contained case per block */}
+          <section id="stage" className="scroll-mt-24 md:scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-28 space-y-8 sm:space-y-10">
+            <div className="max-w-3xl space-y-3">
+              <div className="text-xs font-mono uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400">
+                WORKS
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">
+                {lang === 'zh' ? '数字质量作品' : 'Visual Works'}
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                 {lang === 'zh'
-                  ? '单列纵向选择下方作品，在舞台中查看「包含内容、架构思想、适用场景与突破性」并直接交互'
-                  : 'Select a work row below to inspect its contents, architecture, scenarios, and interact live'}
+                  ? '七件作品上下排列。每一块都有画面、标题、短说明，以及演示或阅读入口。'
+                  : 'Seven works, stacked. Each block has the picture, the title, a short note, and a demo or the reading page.'}
               </p>
             </div>
 
-            {/* Single-Column Vertical Selector: one case per row downward */}
-            <div className="flex flex-col gap-2.5">
-              {VISUAL_SHOWCASES.map((item) => {
-                const isActive = item.id === activeStage.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setActiveStageId(item.id)}
-                    className={`w-full text-left px-4 sm:px-5 py-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 sm:gap-4 ${
-                      isActive
-                        ? 'border-cyan-500/80 bg-cyan-500/12 dark:bg-cyan-500/15 shadow-md'
-                        : 'border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] hover:border-cyan-500/40 hover:bg-slate-100/80 dark:hover:bg-white/[0.06]'
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-                      <span
-                        className={`text-xs font-mono shrink-0 ${
-                          isActive
-                            ? 'text-cyan-600 dark:text-cyan-300 font-semibold'
-                            : 'text-slate-400'
-                        }`}
-                      >
-                        {t(item.tag)}
-                      </span>
-                      <span className="text-sm sm:text-base font-semibold truncate">
-                        {t(item.title)}
-                      </span>
-                    </div>
-                    <span
-                      className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap ${
-                        isActive
-                          ? 'theme-accent-bg'
-                          : 'bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300'
-                      }`}
-                    >
-                      {isActive
-                        ? lang === 'zh'
-                          ? '当前展示'
-                          : 'Active'
-                        : lang === 'zh'
-                        ? '点击查看'
-                        : 'View'}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Stage Canvas + 4-Dimension Logic Panel */}
-            <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-white/10 shadow-2xl">
-              <div className="relative h-[420px] sm:h-auto sm:aspect-[16/9] w-full bg-slate-950">
-                <iframe
-                  key={activeStage.id}
-                  src={activeStage.url}
-                  title={t(activeStage.title)}
-                  className="w-full h-full border-0"
-                />
-              </div>
-
-              <div className="p-4 sm:p-8 bg-white dark:bg-[#0b101b] border-t border-slate-200 dark:border-white/10 space-y-5 sm:space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400">
-                      {t(activeStage.tag)}
-                    </span>
-                    <h3 className="text-lg sm:text-xl font-bold mt-0.5">{t(activeStage.title)}</h3>
-                  </div>
-                  <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+            <div className="space-y-8 sm:space-y-10">
+              {VISUAL_SHOWCASES.map((item) => (
+                <article
+                  key={item.id}
+                  className="overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0b101b] shadow-xl"
+                >
+                  {item.kind === 'read' ? (
                     <button
-                      onClick={() => setModalDemo(activeStage)}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-full bg-slate-900 dark:bg-white/10 hover:bg-cyan-600 dark:hover:bg-cyan-500 text-white dark:hover:text-slate-950 text-xs font-medium transition-colors cursor-pointer"
+                      type="button"
+                      onClick={() => navigate('plan')}
+                      className="block w-full cursor-pointer text-left"
+                      aria-label={lang === 'zh' ? '阅读零缺陷策划书' : 'Read the zero-defect plan'}
                     >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                      {lang === 'zh' ? '全屏交互' : 'Fullscreen'}
+                      <PlanCover lang={lang} />
                     </button>
-                    <a
-                      href={activeStage.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-full border border-slate-200 dark:border-white/15 hover:border-cyan-500 text-xs font-medium transition-colors"
-                    >
-                      {lang === 'zh' ? '新窗口打开' : 'New Tab'}
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
+                  ) : (
+                    <DemoFrame
+                      src={item.url}
+                      title={t(item.title)}
+                      caption={lang === 'zh' ? '画面在这一页 · 点「打开演示」可交互' : 'Preview here · Open demo to interact'}
+                    />
+                  )}
 
-                {/* 4-Dimension Logic Explanation */}
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-4 border-t border-slate-200/80 dark:border-white/10">
-                  <div className="space-y-1.5">
-                    <div className="text-[11px] font-mono text-slate-400">
-                      {lang === 'zh' ? '01 包含内容' : '01 CONTENTS'}
+                  <div className="space-y-4 border-t border-slate-200 dark:border-white/10 p-4 sm:p-8">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0 space-y-1">
+                        <div className="font-mono text-xs text-cyan-600 dark:text-cyan-400">{t(item.tag)}</div>
+                        <h3 className="text-lg font-bold sm:text-2xl">{t(item.title)}</h3>
+                      </div>
+                      {item.kind === 'read' ? (
+                        <button
+                          type="button"
+                          onClick={() => navigate('plan')}
+                          className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold theme-accent-bg cursor-pointer"
+                        >
+                          <BookOpen className="h-3.5 w-3.5" />
+                          {lang === 'zh' ? '阅读全文' : 'Read'}
+                        </button>
+                      ) : (
+                        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+                          <button
+                            type="button"
+                            onClick={() => setModalDemo(item)}
+                            className="inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold theme-accent-bg cursor-pointer"
+                          >
+                            <Maximize2 className="h-3.5 w-3.5" />
+                            {lang === 'zh' ? '打开演示' : 'Open demo'}
+                          </button>
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 px-4 py-2.5 text-xs font-medium transition-colors hover:border-cyan-500 dark:border-white/15"
+                          >
+                            {lang === 'zh' ? '新窗口' : 'New tab'}
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+                      )}
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                      {t(activeStage.whatInside)}
+                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[15px]">
+                      {t(item.summary)}
                     </p>
                   </div>
-                  <div className="space-y-1.5">
-                    <div className="text-[11px] font-mono text-cyan-600 dark:text-cyan-400">
-                      {lang === 'zh' ? '02 架构思想' : '02 ARCHITECTURE'}
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                      {t(activeStage.architecture)}
-                    </p>
-                  </div>
-                  <div className="space-y-1.5">
-                    <div className="text-[11px] font-mono text-slate-400">
-                      {lang === 'zh' ? '03 适用场景' : '03 SCENARIOS'}
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                      {t(activeStage.scenarios)}
-                    </p>
-                  </div>
-                  <div className="space-y-1.5">
-                    <div className="text-[11px] font-mono text-amber-600 dark:text-amber-400">
-                      {lang === 'zh' ? '04 突破性与展示逻辑' : '04 BREAKTHROUGH'}
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                      {t(activeStage.breakthrough)}
-                    </p>
-                  </div>
-                </div>
-              </div>
+                </article>
+              ))}
             </div>
           </section>
 
@@ -656,46 +665,45 @@ export default function App() {
 
                 <div className="divide-y divide-slate-200 dark:divide-white/10">
                   {CREATOR_PLATFORMS.map((p) => (
-                    <div key={p.id} className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        {renderPlatformIcon(p.id)}
-                        <div className="min-w-0 space-y-0.5">
-                          <div className="text-sm font-semibold">{t(p.name)}</div>
-                          <div className="text-xs text-slate-600 dark:text-slate-300">
-                            {t(p.focus)}
-                          </div>
-                          <div className="text-[11px] font-mono text-slate-400">
-                            {t(p.hint)}
+                    <div key={p.id} className="space-y-3 py-4 sm:py-5">
+                      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
+                        <div className="flex min-w-0 items-center gap-3.5">
+                          {renderPlatformIcon(p.id)}
+                          <div className="min-w-0 space-y-0.5">
+                            <div className="text-sm font-semibold">{t(p.name)}</div>
+                            <div className="text-xs text-slate-600 dark:text-slate-300">{t(p.focus)}</div>
+                            {!p.qr && (
+                              <div className="font-mono text-[11px] text-slate-400">{t(p.hint)}</div>
+                            )}
                           </div>
                         </div>
-                      </div>
-                      {p.url ? (
                         <a
                           href={p.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="self-start sm:self-center inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-slate-300 dark:border-white/15 hover:border-cyan-500 text-xs font-medium shrink-0"
+                          className="inline-flex shrink-0 items-center gap-1 self-start rounded-full border border-slate-300 px-3.5 py-1.5 text-xs font-medium hover:border-cyan-500 dark:border-white/15 sm:self-center"
                         >
-                          {lang === 'zh' ? '直达' : 'Visit'}
-                          <ArrowUpRight className="w-3.5 h-3.5" />
+                          {p.actionLabel ? t(p.actionLabel) : lang === 'zh' ? '直达' : 'Visit'}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
-                      ) : (
-                        <button
-                          onClick={() => {
-                            navigator.clipboard?.writeText('质量扫地僧');
-                            setCopiedWechat(true);
-                            setTimeout(() => setCopiedWechat(false), 2000);
-                          }}
-                          className="self-start sm:self-center inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-slate-300 dark:border-white/15 hover:border-amber-500 text-xs font-medium shrink-0 cursor-pointer"
-                        >
-                          {copiedWechat
-                            ? lang === 'zh'
-                              ? '已复制名称'
-                              : 'Copied'
-                            : lang === 'zh'
-                            ? '复制搜视频号'
-                            : 'Copy Name'}
-                        </button>
+                      </div>
+                      {p.qr && (
+                        <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
+                          <img
+                            src={p.qr}
+                            alt={
+                              lang === 'zh'
+                                ? '微信视频号「质量扫地僧」二维码，扫码关注'
+                                : 'QR code for the WeChat Channels account 质量扫地僧'
+                            }
+                            width={994}
+                            height={1290}
+                            className="h-auto w-52 rounded-2xl bg-white p-1.5 shadow-md sm:w-56"
+                          />
+                          <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400 sm:pt-2">
+                            {t(p.hint)}
+                          </p>
+                        </div>
                       )}
                     </div>
                   ))}
@@ -751,7 +759,7 @@ export default function App() {
       </footer>
 
       {/* Fullscreen Modal */}
-      {modalDemo && (
+      {modalDemo && modalDemo.kind === 'demo' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-0 sm:p-6">
           <div className="w-full max-w-6xl h-[100dvh] sm:h-[88vh] rounded-none sm:rounded-2xl overflow-hidden border-0 sm:border border-white/15 bg-slate-950 flex flex-col shadow-2xl">
             <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 border-b border-white/10 bg-slate-900 text-slate-100 gap-2">
