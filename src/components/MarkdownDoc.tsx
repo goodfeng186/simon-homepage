@@ -1,4 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
+import { anchorForPlanHeading } from '../data/planChapters';
 import { DocBlock, parseDocument } from '../lib/markdownDoc';
 
 function RichText({ text }: { text: string }) {
@@ -126,7 +127,11 @@ export function MarkdownDoc({ source }: { source: string }) {
     let count = 0;
     for (const block of blocks) {
       if (block.type !== 'heading' || block.level > 2) continue;
-      items.push({ id: `plan-h-${count}`, level: block.level, text: block.text });
+      items.push({
+        id: anchorForPlanHeading(block.level, block.text) ?? `plan-h-${count}`,
+        level: block.level,
+        text: block.text,
+      });
       count += 1;
     }
     return items;
@@ -159,7 +164,10 @@ export function MarkdownDoc({ source }: { source: string }) {
       <article>
         {blocks.map((block, index) => {
           if (block.type === 'heading') {
-            const id = block.level <= 2 ? `plan-h-${headingCursor}` : undefined;
+            const id =
+              block.level <= 2
+                ? anchorForPlanHeading(block.level, block.text) ?? `plan-h-${headingCursor}`
+                : undefined;
             if (block.level <= 2) headingCursor += 1;
             const Tag = headingTag(block.level);
             return (
