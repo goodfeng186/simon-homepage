@@ -97,200 +97,176 @@ export const CREDENTIALS_SHORT = [
   { year: '2024', name: { zh: 'ISO / QC080000 / RBA 内审员', en: 'ISO / QC080000 / RBA Auditor' } },
 ];
 
-export const KEY_CONTRIBUTIONS = [
+export interface ImpactMetric {
+  label: BiText;
+  before?: BiText;
+  after: BiText;
+  note?: BiText;
+}
+
+export interface ImpactDimension {
+  code: string;
+  title: BiText;
+  meaning: BiText;
+  metrics: ImpactMetric[];
+}
+
+export const IMPACT_DIMENSIONS: ImpactDimension[] = [
   {
-    metric: '5% → 95%',
-    metricSub: { zh: '回复率跃升 · 闭环率 0%→75%', en: 'Response 5%→95% · Closure 0%→75%' },
-    title: { zh: '三地质量数据中台与“2+8+4”防呆架构', en: 'Multi-Site Data Platform & "2+8+4" Poka-Yoke' },
-    desc: {
-      zh: '主导 55 页《全程零缺陷》白皮书与 61 项字段规范，搭建“录入→分析→验证→闭环→智能”五模块架构，覆盖 3 基地 24 车间 200 线体，月均处理 8,763 条记录，同类问题复发率下降 45%。',
-      en: 'Authored a 55-page Zero-Defect blueprint and 61-field standard across 3 sites, 24 workshops, and 200 lines (8,763 records/mo), cutting repeat defects by 45%.',
+    code: '01',
+    title: { zh: '质量', en: 'Quality' },
+    meaning: {
+      zh: '3D 检验地图和 SAB 分级防呆把逃逸挡在工位上；AI 文件评审让文件原因造成的质量问题下降约 65%，一线漏检率下降约 40%。',
+      en: 'The 3D inspection map and SAB poka-yoke catch escapes at the station. AI document review cuts document-caused quality issues by about 65% and the frontline miss rate by about 40%.',
     },
+    metrics: [
+      {
+        label: { zh: '问题回复率', en: 'Issue response rate' },
+        before: { zh: '5%', en: '5%' },
+        after: { zh: '95%', en: '95%' },
+      },
+      {
+        label: { zh: '闭环率', en: 'Closure rate' },
+        before: { zh: '0%', en: '0%' },
+        after: { zh: '75%', en: '75%' },
+      },
+      { label: { zh: '同类复发率', en: 'Repeat-issue rate' }, after: { zh: '下降 45%', en: 'Down 45%' } },
+      {
+        label: { zh: '国际供方评分', en: 'International supplier score' },
+        before: { zh: '75', en: '75' },
+        after: { zh: '90', en: '90' },
+      },
+    ],
   },
   {
-    metric: '200+ 份',
-    metricSub: { zh: '审核效率 ↑70% · 漏检率 ↓40%', en: 'Audit Speed +70% · Escapes -40%' },
-    title: { zh: 'AI 体系文件与 SIP 三层智能审计模型', en: '3-Layer AI SOP & SIP Audit Engine' },
-    desc: {
-      zh: '独立研发“文法层 → ISO 合规层（RACI）→ 防呆层”三层审计系统，人工审核工作量减少 80%，因文件描述模糊导致的质量问题减少 65%。',
-      en: 'Built an LLM-powered Grammar → ISO (RACI) → Poka-Yoke audit system, reducing manual review effort by 80% and ambiguity-driven defects by 65%.',
+    code: '02',
+    title: { zh: '成本与效率', en: 'Cost & efficiency' },
+    meaning: {
+      zh: 'SIP 自动生成，以及同类把数小时文档工作压到分钟级的工具，缩短了 8D 撰写、文件审核和问题处理的耗时。',
+      en: 'SIP auto-generation and similar tools that compress hours of document work into minutes shorten 8D drafting, file review, and the problem-handling cycle.',
     },
+    metrics: [
+      {
+        label: { zh: '8D 撰写', en: '8D drafting' },
+        before: { zh: '120 分钟', en: '120 min' },
+        after: { zh: '15 分钟', en: '15 min' },
+        note: { zh: '耗时下降 87.5%', en: 'Time down 87.5%' },
+      },
+      {
+        label: { zh: '文件人工审核工作量', en: 'Manual document-review workload' },
+        after: { zh: '下降 80%', en: 'Down 80%' },
+      },
+      {
+        label: { zh: '问题处理周期', en: 'Problem-handling cycle' },
+        after: { zh: '缩短约 60%', en: 'About 60% shorter' },
+      },
+    ],
   },
   {
-    metric: '120m → 15m',
-    metricSub: { zh: '8D 耗时压缩 87.5% · 周期缩短 60%', en: '8D Time -87.5% · Cycle -60%' },
-    title: { zh: '8D / 5M1E 自动化与国际质量协同', en: '8D/5M1E Automation & Global Alignment' },
-    desc: {
-      zh: '自研 8D 自动生成器与 5M1E/5Why 联动工具；国际项目方面曾驻欧洲工厂 1 年并赴中东解决现场异议（解决率 100%），推动国际供方评分 75→90 分。',
-      en: 'Built 8D/5M1E automation tools; led 1-year EU on-site alignment and 100% Middle East issue resolution, lifting supplier scores from 75 to 90.',
+    code: '03',
+    title: { zh: '体系覆盖', en: 'System coverage' },
+    meaning: {
+      zh: '统一质量数据平台把三地车间收成一套可追溯记录；数字孪生大屏把异常钉在工位上；零缺陷策划书把这套打法写成可执行的纲领。',
+      en: 'The quality data platform keeps one traceable record across the sites and lines. The digital-twin screen pins exceptions to stations. The zero-defect plan writes that way of working down as an executable document.',
     },
+    metrics: [
+      {
+        label: { zh: '统一数据范围', en: 'One data scope' },
+        after: { zh: '三地 · 24 个车间 · 200 条线体', en: '3 sites · 24 workshops · 200 lines' },
+      },
+      {
+        label: { zh: '可追溯记录', en: 'Traceable records' },
+        after: { zh: '月均 8,763 条', en: '8,763 records / month' },
+      },
+    ],
   },
 ];
 
 export interface VisualShowcaseItem {
   id: string;
+  kind: 'demo' | 'read';
   url: string;
   tag: BiText;
   title: BiText;
-  whatInside: BiText;
-  architecture: BiText;
-  scenarios: BiText;
-  breakthrough: BiText;
+  summary: BiText;
 }
 
 export const VISUAL_SHOWCASES: VisualShowcaseItem[] = [
   {
     id: 'aidc-3d',
+    kind: 'demo',
     url: './demos/aidc-3d-cockpit.html',
-    tag: { zh: '01 · 3D 数字孪生驾驶舱', en: '01 · 3D Digital Twin Cockpit' },
-    title: { zh: 'AIDC 集装箱总装数字孪生大屏', en: 'AIDC Container Assembly 3D Cockpit' },
-    whatInside: {
-      zh: '包含总装车间 3D 空间工位模型、各工位实时良率/节拍状态，以及“不良/异常实时反馈上报”交互入口。',
-      en: '3D assembly station models, real-time yield/takt status per station, and live defect/exception reporting.',
-    },
-    architecture: {
-      zh: '采用“Three.js 空间数字孪生 + 实时质量事件流”架构，将孤立的表格异常转化为绑定物理工位的空间态势感知。',
-      en: 'Three.js spatial digital twin + real-time quality event stream, binding tabular issues to physical workstations.',
-    },
-    scenarios: {
-      zh: '适用于大型总装车间现场大屏监控、T+1 跨部门早会巡检调度与管理层全局态势决策。',
-      en: 'Designed for assembly shop-floor command screens, T+1 daily tier meetings, and management oversight.',
-    },
-    breakthrough: {
-      zh: '打破传统 BI 只有折线图和数字的局限，一眼定位异常发生的物理工位与空间分布规律。',
-      en: 'Replaces flat BI charts with immediate spatial awareness of where defects occur on the line.',
+    tag: { zh: '01 · 孪生大屏', en: '01 · Twin Screen' },
+    title: { zh: 'AIDC 集装箱总装数字孪生大屏', en: 'AIDC Container Assembly Digital Twin' },
+    summary: {
+      zh: '总装车间的 3D 工位上，能看到实时良率、节拍，以及不良和异常上报。早会和大屏可以直接把异常钉到物理工位。',
+      en: 'The 3D assembly stations show live yield, takt, and defect reports, so a daily meeting can see which physical station an exception belongs to.',
     },
   },
   {
     id: 'sip-3d',
+    kind: 'demo',
     url: './demos/sip-3d-map.html',
-    tag: { zh: '02 · 3D 质量检验地图（去敏重构版）', en: '02 · 3D Inspection Map' },
+    tag: { zh: '02 · 3D 检验地图', en: '02 · 3D Inspection Map' },
     title: { zh: '机柜结构件 3D 质量检验地图', en: 'Cabinet Structure 3D Inspection Map' },
-    whatInside: {
-      zh: '包含关键部位编号索引、3D 机柜交互检视模型、每个点位的检验重点/控制标准、功能风险说明及实物参考照片。',
-      en: 'Indexed critical checkpoints, interactive 3D cabinet model, tolerance/control specs, risk impact, and photo refs.',
-    },
-    architecture: {
-      zh: '纯前端零外部依赖架构，并已完成客户图号与内部敏感参数去敏处理，以“空间点位”组织检验知识。',
-      en: 'Zero-dependency frontend with sanitized part IDs/params, organizing inspection knowledge by 3D spatial anchors.',
-    },
-    scenarios: {
-      zh: '适用于 IQC 来料检验、IPQC 巡检及新员工上岗培训，检验员点击 3D 部位即可查看“查什么、怎么查、漏了有什么风险”。',
-      en: 'Built for IQC incoming checks, IPQC patrols, and rapid operator onboarding.',
-    },
-    breakthrough: {
-      zh: '核心突破在于彻底颠覆传统二维纸面 SIP：把容易看漏的文字条款直接锚定到 3D 实物部位，大幅降低一线漏检率。',
-      en: 'Breakthrough over static 2D paper SIPs: anchors abstract clauses onto 3D geometry to slash inspection escapes.',
+    summary: {
+      zh: '检验条款锚在机柜的 3D 部位上。点开一个点，就看到查什么、怎么查、漏了有什么风险，用来挡住纸面 SIP 容易看漏的逃逸。',
+      en: 'Inspection clauses sit on the 3D cabinet. Open a point and you see what to check, how, and the risk of a miss.',
     },
   },
   {
     id: 'iqc-arch',
+    kind: 'demo',
     url: './demos/iqc-agent-architecture.html',
-    tag: { zh: '03 · 智能体全景架构', en: '03 · Agentic Panorama' },
-    title: { zh: 'IQC 来料质量智能体全景图', en: 'IQC Quality Agentic Control Tower' },
-    whatInside: {
-      zh: '完整呈现 IQC 控制塔的数据输入层、多智能体决策层、角色工作台与后端异常闭环链路。',
-      en: 'Full map of data ingestion, multi-agent decision layer, role workbenches, and downstream closure loops.',
-    },
-    architecture: {
-      zh: '采用“人机协同闭环”架构：AI 承担图纸解析、风险抽样、派工与历史案例匹配；人保留最终审批与例外授权。',
-      en: 'Human-in-the-loop architecture: AI handles parsing, risk sampling, and case matching; humans retain sign-off.',
-    },
-    scenarios: {
-      zh: '适用于多品种小批量来料检验场景，解决检验员经验依赖重、历史不良案例难复用、派工不均的问题。',
-      en: 'Ideal for high-mix incoming inspection where historical defect knowledge is hard to reuse.',
-    },
-    breakthrough: {
-      zh: '把静态来料检验升级为会“主动提醒历史踩坑”的智能控制塔。',
-      en: 'Upgrades passive incoming checks into an active control tower that surfaces historical pitfalls.',
+    tag: { zh: '03 · IQC 全景', en: '03 · IQC Panorama' },
+    title: { zh: 'IQC 来料质量智能体全景图', en: 'IQC Incoming-Quality Panorama' },
+    summary: {
+      zh: '来料控制塔的全景：数据怎么进来，多个智能体怎么分工，人在哪一步做审批，异常怎么闭环。多品种来料不再只靠个人经验。',
+      en: 'The incoming-inspection panorama: how data arrives, how the agents divide the work, where a person still approves, and how an exception closes.',
     },
   },
   {
     id: 'sip-gen',
+    kind: 'demo',
     url: './demos/sip-generator.html',
-    tag: { zh: '04 · SIP 生成与展示逻辑', en: '04 · AI SIP Generator' },
-    title: { zh: 'SIP 检验计划智能生成工具', en: 'AI SIP Inspection Plan Generator' },
-    whatInside: {
-      zh: '包含检验指导书/PDF 拖拽解析区、DeepSeek 大模型提取引擎、结构化检验项目输出与审核修订界面。',
-      en: 'Drag-and-drop spec/PDF parser, DeepSeek extraction engine, structured SIP output, and review UI.',
-    },
-    architecture: {
-      zh: '生成逻辑：输入图纸/指导书 → 提取关键尺寸与外观要求 → 结合 SAB 分级防呆逻辑标注风险等级 → 生成可审核草稿。',
-      en: 'Logic: Spec PDF → Extract dimensions/cosmetics → Apply SAB risk-tiering → Output reviewable SIP draft.',
-    },
-    scenarios: {
-      zh: '适用于 PQE/SQE 编制新项目检验计划，将数小时的文档摘录与排版工作压缩至分钟级。',
-      en: 'Built for PQE/SQE teams drafting new product SIPs in minutes instead of hours.',
-    },
-    breakthrough: {
-      zh: '严格遵循“AI 出草稿、人做批准”的展示逻辑，识别不清或冲突项自动高亮待人工核对，绝不盲目放行。',
-      en: 'Enforces "AI drafts, human approves"—highlighting ambiguities for mandatory engineer verification.',
+    tag: { zh: '04 · SIP 生成', en: '04 · SIP Generator' },
+    title: { zh: 'SIP 检验计划智能生成工具', en: 'SIP Inspection Plan Generator' },
+    summary: {
+      zh: '把图纸或指导书拖进去，抽出关键尺寸和外观要求，按 SAB 标上风险，几分钟得到一份可审核的检验计划。识别不清的项会停下来等人核对。',
+      en: 'Drop in a drawing or work instruction. It extracts dimensions and cosmetic checks, tags SAB risk, and returns a reviewable SIP in minutes. Anything unclear waits for a person.',
     },
   },
   {
     id: 'sab-demo',
+    kind: 'demo',
     url: './demos/sab-poka-yoke.html',
-    tag: { zh: '05 · 355 系统闭环逻辑', en: '05 · 355 SAB Framework' },
+    tag: { zh: '05 · SAB 防呆', en: '05 · SAB Poka-Yoke' },
     title: { zh: '“355”框架 SAB 分级防呆系统', en: '"355" SAB Tiered Poka-Yoke' },
-    whatInside: {
-      zh: '包含“355”系统运行闭环、NPI 五个端到端流程（G0–G7 状态主线）、S/A/B 风险分级统一口径与项目复杂分流。',
-      en: '355 closed-loop logic, 5 end-to-end NPI flows (G0–G7), S/A/B risk definitions, and complexity routing.',
-    },
-    architecture: {
-      zh: '采用“S/A/B 分级防呆 + G0–G7 门禁控制”架构，不同风险等级匹配差异化审核深度与防呆手段。',
-      en: 'S/A/B risk-tiered poka-yoke + G0–G7 stage gates, matching rigor to risk level.',
-    },
-    scenarios: {
-      zh: '适用于新产品导入（NPI）跨部门评审与工厂 355 协同系统的业务规则对齐。',
-      en: 'Aligns cross-functional NPI reviews and factory 355 system business rules.',
-    },
-    breakthrough: {
-      zh: '把隐性的“老师傅防呆经验”拆解成 G0–G7 节点上可执行、可检查的硬性规则。',
-      en: 'Converts tacit veteran poka-yoke experience into enforceable G0–G7 stage-gate rules.',
+    summary: {
+      zh: '把防呆经验拆成 S/A/B 分级和 G0–G7 门禁。新产品导入时，风险高的节点审得更深，也更难被绕过。',
+      en: 'Poka-yoke becomes S/A/B tiers and G0–G7 gates. Higher-risk NPI nodes get a deeper review and are harder to skip.',
     },
   },
   {
-    id: 'qsa-rules',
-    url: './demos/qsa-dynamic-rules.html',
-    tag: { zh: '06 · 动态体系规则', en: '06 · Dynamic QSA Rules' },
-    title: { zh: 'QSA 规则流程梳理与动态化攻坚', en: 'QSA Dynamic Rule Engine' },
-    whatInside: {
-      zh: '包含 QSA 升级运作思维导图、PDCA 持续精进闭环、升级路线图以及“智能体五能力 × 升级路径”矩阵。',
-      en: 'QSA mind-map, PDCA continuous improvement loop, roadmap, and 5-capability agent matrix.',
-    },
-    architecture: {
-      zh: '将静态 ISO/QSA 审核条款拆解为动态规则节点，通过 PDCA 闭环持续校准规则有效性。',
-      en: 'Breaks static audit clauses into dynamic rule nodes calibrated through PDCA loops.',
-    },
-    scenarios: {
-      zh: '适用于制造企业质量体系升级、内审条款数字化改造与体系工程师培训。',
-      en: 'Built for QMS modernization, digital internal audits, and quality system training.',
-    },
-    breakthrough: {
-      zh: '让质量体系审核不再是“迎审突击补资料”，而是融入日常运行的动态规则引擎。',
-      en: 'Transforms audits from last-minute paperwork into a living, daily rule engine.',
+    id: 'zero-defect-plan',
+    kind: 'read',
+    url: '#/plan',
+    tag: { zh: '06 · 零缺陷策划书', en: '06 · Zero-Defect Plan' },
+    title: { zh: '零缺陷策划书', en: 'Zero-Defect Plan' },
+    summary: {
+      zh: '《全程零缺陷作战白皮书》的公开阅读版。它把回复、闭环、统一数据和流程防呆写成一份可执行的纲领，本身不是交互演示。',
+      en: 'Public reading edition of the zero-defect campaign paper. It writes response, closure, one data set, and process poka-yoke into an executable plan. It is a document, not a demo.',
     },
   },
   {
     id: 'qms-neural',
+    kind: 'demo',
     url: './systems/355-demo/neural-creator/index.html',
-    tag: { zh: '07 · 水母神经全景 · AI 文件评审', en: '07 · QMS Neural Panorama & AI Audit' },
-    title: { zh: '体系神经网络全景（水母与光 · AI 文件评审）', en: 'QMS Neural OS (Jellyfish & AI Doc Audit)' },
-    whatInside: {
-      zh: '包含开场「水母与光」神经中枢动画、体系程序/图谱/作业规范/8D 改善库等 150+ 份脱敏受控文件知识图谱、连接度分析、审厂证明卡与 AI 审厂助手。',
-      en: 'Opening glowing jellyfish & light neural hub, 150+ sanitized SOP knowledge graph nodes, connectivity trace, Audit Card export, and AI Audit Copilot.',
-    },
-    architecture: {
-      zh: '以“生物神经中枢 + 发光脉冲连线”建模质量体系文件间的引用、被引用与双向协同关系，完全纯静态本地演示运行。',
-      en: 'Models cross-references and bidirectional SOP links as glowing neural filaments around a central living hub in pure static mode.',
-    },
-    scenarios: {
-      zh: '适用于企业受控体系文件评审、二方/三方客户审厂迎检证明、质量体系知识图谱直观展示。',
-      en: 'Built for controlled document review, customer/ISO audit readiness checks, and visual QMS knowledge exploration.',
-    },
-    breakthrough: {
-      zh: '告别静态目录列表，用“水母与光”将枯燥的 ISO/QMS 程序文件转化为可点击追溯的动态神经网络与 AI 文件评审台。',
-      en: 'Turns static ISO document folders into an interactive glowing neural network with instant AI audit readiness insight.',
+    tag: { zh: '07 · 体系神经网络与 AI 文件评审', en: '07 · QMS Neural Net & AI Doc Review' },
+    title: { zh: '体系神经网络全景（水母与光 · AI 文件评审）', en: 'QMS Neural Panorama (Jellyfish & AI Doc Review)' },
+    summary: {
+      zh: '用「水母与光」把体系文件之间的引用铺开，并接上 AI 文件评审。受控文件检查和审厂准备可以沿着关系往下点。',
+      en: 'Controlled procedures are laid out as a glowing graph of references, with AI document review beside it, so an audit walkthrough can follow the links.',
     },
   },
 ];
@@ -342,8 +318,17 @@ export const LIVE_SYSTEMS = [
   },
 ];
 
-// 去掉所有粉丝数/关注数/播放量，保留纯粹内容定位与直达链接位
-export const CREATOR_PLATFORMS = [
+export interface CreatorPlatform {
+  id: 'douyin' | 'xhs' | 'wechat';
+  name: BiText;
+  focus: BiText;
+  url: string;
+  hint: BiText;
+  qr?: string;
+  actionLabel?: BiText;
+}
+
+export const CREATOR_PLATFORMS: CreatorPlatform[] = [
   {
     id: 'douyin' as const,
     name: { zh: '抖音 · 质量扫地僧', en: 'Douyin · Master Sweeper' },
@@ -355,15 +340,20 @@ export const CREATOR_PLATFORMS = [
     id: 'xhs' as const,
     name: { zh: '小红书 · 质量扫地僧', en: 'Xiaohongshu · Master Sweeper' },
     focus: { zh: '一线防呆方法论 · AI 质量工具拆解', en: 'Poka-Yoke Methods · AI Tool Breakdowns' },
-    url: 'https://www.xiaohongshu.com/search_result?keyword=49990416353',
+    url: 'https://www.xiaohongshu.com/user/profile/69ac1516000000003303b56e',
     hint: { zh: '小红书号: 49990416353', en: 'RED ID: 49990416353' },
   },
   {
     id: 'wechat' as const,
     name: { zh: '微信视频号 · 质量扫地僧', en: 'WeChat Channels · Master Sweeper' },
     focus: { zh: '20 年质量修行：渡己，渡人，渡产品', en: '20 Years of Quality Craft & Mindset' },
-    url: '',
-    hint: { zh: '微信视频号搜索「质量扫地僧」', en: 'Search "质量扫地僧" in WeChat' },
+    url: 'https://weixin.qq.com/sph/A0jL9Q1L4w',
+    qr: './photos/wechat-channels-qr.jpg',
+    hint: {
+      zh: '扫码关注「质量扫地僧」。视频号没有稳定的公开主页，按钮打开的是视频「什么是因果链？」。',
+      en: 'Scan to follow. Channels has no stable public profile page. The button opens the video “What is a causal chain?”.',
+    },
+    actionLabel: { zh: '观看这条视频', en: 'Watch this video' },
   },
 ];
 
