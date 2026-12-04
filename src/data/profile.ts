@@ -19,8 +19,8 @@ export const PROFILE = {
     en: 'Sweeping away the invisible blind spots in quality management.',
   },
   subline: {
-    zh: '肖玉丰（Simon / 丰哥）· 23 年制造现场实战 · CAQ 六西格玛黑带 · 致力于让质量管理从“人治救火”走向“系统治与预防级”',
-    en: 'Simon Xiao · 23 Years on Shop Floors · CAQ Six Sigma Black Belt · Moving Quality from Firefighting to Prevention Systems',
+    zh: '精益六西格玛黑带，质量数字化转型负责人，质量管理顾问。长期做两件事：把现场问题追到根因、固化进系统、闭环到不再发生；把质量经验做成一线能用的数字化工具。敬畏质量，坚守良知，尊重事实。',
+    en: 'Lean Six Sigma Black Belt, head of quality digital transformation, and quality management consultant. Has long done two things: trace shop-floor problems to the root cause, lock the fix into the system, and close the loop so they do not recur; turn quality experience into digital tools the front line can use. Revere quality, hold to conscience, respect facts.',
   },
 };
 
@@ -457,7 +457,7 @@ export const TEAM_MEMBERS = [
     name: { zh: '肖玉丰（Simon / 丰哥）', en: 'Simon Xiao' },
     role: { zh: '质量管理专家 · 数字化转型负责人', en: 'Quality Expert · Digital Transformation' },
     location: { zh: '广东东莞', en: 'Dongguan' },
-    bio: { zh: '23 年制造业质量实战，CAQ 六西格玛黑带，「质量扫地僧」主理人。', en: '23 yrs in manufacturing quality, CAQ Black Belt.' },
+    bio: PROFILE.subline,
   },
   {
     name: { zh: '赵伟', en: 'Wei Zhao' },
