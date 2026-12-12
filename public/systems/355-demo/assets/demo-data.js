@@ -16,11 +16,11 @@
   }
 
   var TASKS = [
-    { id: 1, task_no: 'IQCT-DEMO-001', material_code: '93122427', material_name: '绝缘PC膜 安装板底部绝缘膜', po_no: 'PO-202610-001', priority: 'HIGH', stage: 'INSPECTING', received_qty: 5000, supplier_id: 1, supplier_name: '供应商甲', deadline: '2026-11-30' },
-    { id: 2, task_no: 'IQCT-DEMO-002', material_code: 'DKBA8.136.9475', material_name: '左把手支架', po_no: 'PO-202610-002', priority: 'NORMAL', stage: 'RECEIVED', received_qty: 800, supplier_id: 2, supplier_name: '供应商乙', deadline: '2026-12-05' },
-    { id: 3, task_no: 'IQCT-DEMO-003', material_code: '21022480-001', material_name: '前壳装饰件', po_no: 'PO-202610-003', priority: 'HIGH', stage: 'SAMPLING', received_qty: 1200, supplier_id: 1, supplier_name: '供应商甲', deadline: '2026-12-02' },
-    { id: 4, task_no: 'IQCT-DEMO-004', material_code: '21100087', material_name: '弹簧挡圈', po_no: 'PO-202610-004', priority: 'LOW', stage: 'REVIEW', received_qty: 20000, supplier_id: 3, supplier_name: '供应商丙', deadline: '2026-12-12' },
-    { id: 5, task_no: 'IQCT-DEMO-005', material_code: '93122427', material_name: '绝缘PC膜 安装板底部绝缘膜', po_no: 'PO-202610-005', priority: 'NORMAL', stage: 'RECEIVED', received_qty: 3000, supplier_id: 2, supplier_name: '供应商乙', deadline: '2026-12-08' }
+    { id: 1, task_no: 'IQCT-DEMO-001', material_code: 'MAT-DEMO-01', material_name: '绝缘PC膜 安装板底部绝缘膜', po_no: 'PO-202610-001', priority: 'HIGH', stage: 'INSPECTING', received_qty: 5000, supplier_id: 1, supplier_name: '供应商甲', deadline: '2026-11-30' },
+    { id: 2, task_no: 'IQCT-DEMO-002', material_code: 'MAT-DEMO-02', material_name: '左把手支架', po_no: 'PO-202610-002', priority: 'NORMAL', stage: 'RECEIVED', received_qty: 800, supplier_id: 2, supplier_name: '供应商乙', deadline: '2026-12-05' },
+    { id: 3, task_no: 'IQCT-DEMO-003', material_code: 'MAT-DEMO-03-A', material_name: '前壳装饰件', po_no: 'PO-202610-003', priority: 'HIGH', stage: 'SAMPLING', received_qty: 1200, supplier_id: 1, supplier_name: '供应商甲', deadline: '2026-12-02' },
+    { id: 4, task_no: 'IQCT-DEMO-004', material_code: 'MAT-DEMO-04', material_name: '弹簧挡圈', po_no: 'PO-202610-004', priority: 'LOW', stage: 'REVIEW', received_qty: 20000, supplier_id: 3, supplier_name: '供应商丙', deadline: '2026-12-12' },
+    { id: 5, task_no: 'IQCT-DEMO-005', material_code: 'MAT-DEMO-01', material_name: '绝缘PC膜 安装板底部绝缘膜', po_no: 'PO-202610-005', priority: 'NORMAL', stage: 'RECEIVED', received_qty: 3000, supplier_id: 2, supplier_name: '供应商乙', deadline: '2026-12-08' }
   ];
   var nextTaskId = 6;
 
@@ -31,28 +31,28 @@
   ];
 
   var CASES = [
-    { id: 1, material_code: '93122427', supplier_id: 1, defect_type: '边缘毛刺', defect_level: 'MA', symptom: '冲切边缘有毛刺，装机后刮伤塑胶外壳', root_cause: '冲切模具刃口磨损', source: 'INSPECTION', tier: 1 },
-    { id: 2, material_code: 'DKBA8.136.9475', supplier_id: 2, defect_type: '尺寸超差', defect_level: 'CR', symptom: '安装孔距超上差', root_cause: '夹具定位偏移', source: 'NCR', tier: 2 }
+    { id: 1, material_code: 'MAT-DEMO-01', supplier_id: 1, defect_type: '边缘毛刺', defect_level: 'MA', symptom: '冲切边缘有毛刺，装机后刮伤塑胶外壳', root_cause: '冲切模具刃口磨损', source: 'INSPECTION', tier: 1 },
+    { id: 2, material_code: 'MAT-DEMO-02', supplier_id: 2, defect_type: '尺寸超差', defect_level: 'CR', symptom: '安装孔距超上差', root_cause: '夹具定位偏移', source: 'NCR', tier: 2 }
   ];
   var nextCaseId = 3;
 
   var PROJECTS = {
-    '93122427': { id: 11, material_code: '93122427', status: 'ACTIVE', project_items: [
+    'MAT-DEMO-01': { id: 11, material_code: 'MAT-DEMO-01', status: 'ACTIVE', project_items: [
       { item_no: 1, check_item: '外形尺寸 L', source_content: '50.50 ±0.30', method: '卡尺', tool: '数显卡尺', check_frequency: '抽检', sample_size: 5, standard_value: '50.50', tolerance: '±0.30' },
       { item_no: 2, check_item: '外形尺寸 W', source_content: '30.00 ±0.20', method: '卡尺', tool: '数显卡尺', check_frequency: '抽检', sample_size: 5, standard_value: '30.00', tolerance: '±0.20' },
       { item_no: 3, check_item: '外观', source_content: '无毛刺、无破损、无油污', method: '目视', tool: '目视', check_frequency: '抽检', sample_size: 13 },
       { item_no: 4, check_item: '材质报告复核', source_content: '对照材质证明', method: '复核', tool: '复核供应商材质报告', check_frequency: '每批', sample_size: 1 }
     ], cases: [CASES[0]] },
-    'DKBA8.136.9475': { id: 12, material_code: 'DKBA8.136.9475', status: 'ACTIVE', project_items: [
+    'MAT-DEMO-02': { id: 12, material_code: 'MAT-DEMO-02', status: 'ACTIVE', project_items: [
       { item_no: 1, check_item: '孔径', source_content: '8.00 ±0.10', method: '塞规', tool: '塞规', check_frequency: '抽检', sample_size: 5, standard_value: '8.00', tolerance: '±0.10' },
       { item_no: 2, check_item: '孔距', source_content: '42.00 ±0.15', method: '卡尺', tool: '数显卡尺', check_frequency: '抽检', sample_size: 5, standard_value: '42.00', tolerance: '±0.15' },
       { item_no: 3, check_item: '外观', source_content: '无变形、无划伤', method: '目视', tool: '目视', check_frequency: '抽检', sample_size: 13 }
     ], cases: [CASES[1]] },
-    '21022480-001': { id: 13, material_code: '21022480-001', status: 'ACTIVE', project_items: [
+    'MAT-DEMO-03-A': { id: 13, material_code: 'MAT-DEMO-03-A', status: 'ACTIVE', project_items: [
       { item_no: 1, check_item: '色差', source_content: '与色板一致', method: '目视', tool: '目视+色板', check_frequency: '抽检', sample_size: 8 },
       { item_no: 2, check_item: '配合间隙', source_content: '0.20 ±0.10', method: '塞尺', tool: '塞尺', check_frequency: '抽检', sample_size: 5, standard_value: '0.20', tolerance: '±0.10' }
     ], cases: [] },
-    '21100087': { id: 14, material_code: '21100087', status: 'ACTIVE', project_items: [
+    'MAT-DEMO-04': { id: 14, material_code: 'MAT-DEMO-04', status: 'ACTIVE', project_items: [
       { item_no: 1, check_item: '线径', source_content: '1.20 ±0.05', method: '千分尺', tool: '外径千分尺', check_frequency: '抽检', sample_size: 5, standard_value: '1.20', tolerance: '±0.05' },
       { item_no: 2, check_item: '开口尺寸', source_content: '按图', method: '卡尺', tool: '数显卡尺', check_frequency: '抽检', sample_size: 5, standard_value: '12.00', tolerance: '±0.20' }
     ], cases: [] }
@@ -119,8 +119,8 @@
     };
   }
   var SIPS = [
-    sipRecord('SIP-DEMO-001', 'DRAFT', '绝缘PC膜 检验指导书', '93122427', '示例图纸A.pdf'),
-    sipRecord('SIP-DEMO-002', 'APPROVED', '左把手支架 检验指导书', 'DKBA8.136.9475', '示例图纸B.pdf')
+    sipRecord('SIP-DEMO-001', 'DRAFT', '绝缘PC膜 检验指导书', 'MAT-DEMO-01', '示例图纸A.pdf'),
+    sipRecord('SIP-DEMO-002', 'APPROVED', '左把手支架 检验指导书', 'MAT-DEMO-02', '示例图纸B.pdf')
   ];
   var sipSeq = 3;
 

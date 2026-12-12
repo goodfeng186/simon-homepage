@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>21013618 机柜结构件 · 3D 质量检验地图</title>
+<title>CAB-STR-01 机柜结构件 · 3D 质量检验地图</title>
 <style>
 :root{
   --bg0:#04122c; --bg1:#082658; --bg2:#0b3c8c;
@@ -257,12 +257,12 @@ canvas.over{cursor:pointer}
   <div class="brand">
     <div class="mark"></div>
     <div class="tt">
-      <h1>21013618 机柜结构件 · <span>3D 质量检验地图</span></h1>
+      <h1>CAB-STR-01 机柜结构件 · <span>3D 质量检验地图</span></h1>
       <p>STRUCTURAL QUALITY CONTROL POINTS / INTERACTIVE 3D VIEWER</p>
     </div>
   </div>
   <div class="meta">
-    <span class="mchip">图号 <b>21013618_DRAEN</b></span>
+    <span class="mchip">图号 <b>CAB-STR-01</b></span>
     <span class="mchip">产品 <b>Tiancheng2.0</b></span>
     <span class="mchip">版本 <b>V2.0 · 2026/03/30</b></span>
     <span class="mchip">密级 <b>内部公开</b></span>
@@ -275,7 +275,7 @@ canvas.over{cursor:pointer}
     <div class="phd"><i class="bar"></i><h2>关键部位索引</h2><span class="sub" id="navCount">12 处</span></div>
     <div class="filters" id="filters"></div>
     <div class="parts" id="partsList"></div>
-    <div class="nav-foot">数据源：《21013618 结构件质量控制要点》V2.0<br>尺寸与允收标准以正式工程图纸为准。</div>
+    <div class="nav-foot">数据源：《CAB-STR-01 结构件质量控制要点》V2.0<br>尺寸与允收标准以正式工程图纸为准。</div>
   </aside>
 
   <!-- 中：3D 展示 -->
@@ -317,7 +317,7 @@ canvas.over{cursor:pointer}
 </main>
 
 <footer class="foot">
-  <b>说明：</b>本页将《21013618（21013618_DRAEN）结构件质量控制要点》V2.0 中四类场景（供应商装配加工、包装运输、EMS 外协与生产加工、一线安装）的关键控制点，按机柜实际结构位置映射到 3D 模型上；模型为结构示意，非工程数模。每个部位的「实物参考 / 现场照片」取自 SIP 内嵌的机柜实拍与历史 FD 问题照片，点击图片可放大查看。所有尺寸、公差、力矩与允收标准请以受控图纸及检验指导书（SIP）为准。
+  <b>说明：</b>本页将《CAB-STR-01（CAB-STR-01）结构件质量控制要点》V2.0 中四类场景（供应商装配加工、包装运输、EMS 外协与生产加工、一线安装）的关键控制点，按机柜实际结构位置映射到 3D 模型上；模型为结构示意，非工程数模。每个部位的「实物参考 / 现场照片」取自 SIP 内嵌的机柜实拍与历史 FD 问题照片，点击图片可放大查看。所有尺寸、公差、力矩与允收标准请以受控图纸及检验指导书（SIP）为准。
 </footer>
 
 <script>
@@ -339,7 +339,7 @@ const PARTS = [
       '前后龙门框立柱等封闭空间内部焊缝区域不允许漏底材，漏底材时允许修补'
     ],
     impact:'影响门安装 / 加强件安装 / 外观判定',
-    ctrl:['是','是','是','是'], ref:'DKBA61753228 · DKBA61753127 · 21013618_DRAEN'
+    ctrl:['是','是','是','是'], ref:'DWG-DEMO-09 · DWG-DEMO-07 · CAB-STR-01'
   },
   {
     id:'mount', no:'02', name:'模条 / 设备安装开档', nav:'模条 / 设备开档',
@@ -352,7 +352,7 @@ const PARTS = [
       'OD 框上柜定位及紧固特征：以实际可安装螺钉为准'
     ],
     impact:'影响节点安装 / 设备安装',
-    ctrl:['是','是','是','是'], ref:'21013618_DRAEN · DKBA61690839 · DKBA61692321'
+    ctrl:['是','是','是','是'], ref:'CAB-STR-01 · DWG-DEMO-04 · DWG-DEMO-05'
   },
   {
     id:'slide', no:'03', name:'槽位滑道组件', nav:'槽位滑道组件',
@@ -365,7 +365,7 @@ const PARTS = [
       '滚轮滑道允许 200mm 范围内 2 处不大于 3×5mm 掉漆，总数不超过 5 处；摩擦痕不做管控'
     ],
     impact:'影响节点 / 滑道安装，影响外观',
-    ctrl:['是','是','是','/'], ref:'DKBA83062920 · DKBA83062992 · DKBA81423215'
+    ctrl:['是','是','是','/'], ref:'DWG-DEMO-13 · DWG-DEMO-14 · DWG-DEMO-10'
   },
   {
     id:'fiber', no:'04', name:'光纤挡片 / 走线空腔', nav:'光纤挡片 / 走线腔',
@@ -378,7 +378,7 @@ const PARTS = [
       '允许毛刷尾部自然下垂；不管控模型中毛刷相互搭接顺序'
     ],
     impact:'影响走线 / 光纤安装 / 遮挡效果',
-    ctrl:['是','是','是','是'], ref:'21013618_DRAEN'
+    ctrl:['是','是','是','是'], ref:'CAB-STR-01'
   },
   {
     id:'top', no:'05', name:'顶板 / 喷涂与外观面', nav:'顶板 / 喷涂外观面',
@@ -392,7 +392,7 @@ const PARTS = [
       '机柜正下方底面、滚轮及滚轮滑道、栈板区域按手套3合格、手套4不合格'
     ],
     impact:'影响外观（灰尘、涂层、露底材）',
-    ctrl:['是','是','是','/'], ref:'21013618_DRAEN · DKBA04000156'
+    ctrl:['是','是','是','/'], ref:'CAB-STR-01 · DWG-DEMO-01'
   },
   {
     id:'side', no:'06', name:'侧门 / 涂层与钣金底孔', nav:'侧门 / 涂层底孔',
@@ -406,7 +406,7 @@ const PARTS = [
       'NCT 阶段压印允许镭射 / 镭雕加工，双线成型图形完整、不影响识别'
     ],
     impact:'影响自攻钉紧固 / 外观 / 识别',
-    ctrl:['是','是','是','/'], ref:'21013618_DRAEN · DKBA81423217'
+    ctrl:['是','是','是','/'], ref:'CAB-STR-01 · DWG-DEMO-11'
   },
   {
     id:'busbar', no:'07', name:'Busbar 安装区', nav:'Busbar 安装区',
@@ -419,7 +419,7 @@ const PARTS = [
       '检具检验以实配可安装螺钉为准'
     ],
     impact:'影响 Busbar 安装 / 连接器配合',
-    ctrl:['是','是','是','是'], ref:'21013618_DRAEN'
+    ctrl:['是','是','是','是'], ref:'CAB-STR-01'
   },
   {
     id:'manifold', no:'08', name:'Manifold / 后横梁 / 理线架', nav:'Manifold / 后横梁',
@@ -433,7 +433,7 @@ const PARTS = [
       '理线架支架安装接口 <span>24.0±0.3</span> / <span>48.0±0.3</span> / <span>40.0±0.4</span> / <span>8.0±0.2</span>'
     ],
     impact:'影响 Manifold / 横梁 / 理线架安装',
-    ctrl:['是','是','是','是'], ref:'DKBA83062920 · DKBA61753127 · DKBA61753136 · DKBA83062918'
+    ctrl:['是','是','是','是'], ref:'DWG-DEMO-13 · DWG-DEMO-07 · DWG-DEMO-08 · DWG-DEMO-12'
   },
   {
     id:'base', no:'09', name:'底框 / 脚杯 / 地脚接口', nav:'底框 / 脚杯地脚',
@@ -447,7 +447,7 @@ const PARTS = [
       '出货前检验脚杯全行程螺纹有效性（允许画蓝线）；出货时脚杯不超出底框上表面、与栈板表面保持悬空'
     ],
     impact:'影响一线部署 / 抗震底座 / 挡风板安装 / 运输可靠性',
-    ctrl:['是','是','是','是'], ref:'DKBA61753136 · 21013618_DRAEN'
+    ctrl:['是','是','是','是'], ref:'DWG-DEMO-08 · CAB-STR-01'
   },
   {
     id:'pallet', no:'10', name:'栈板 / M12 运输连接', nav:'栈板 / 运输连接',
@@ -456,25 +456,25 @@ const PARTS = [
     checks:[
       '栈板组件上的 M12 螺栓紧固力矩 <span>13N·m</span>，且螺纹要求做防松处理',
       '机柜与栈板连接件、辅助轮、支撑件连接的 M12 螺栓力矩 <span>40N·m</span>',
-      'DKBA83065428 与栈板连接 M12 力矩 <span>13N·m</span>；装配环节画蓝线标记、质检环节再次画蓝线确认',
-      '包装按《DKBA04200032 结构件来料标识及包装规范》；栈板异物面积 <span>≤10mm×10mm</span>，发现及时去除',
+      'DWG-DEMO-17 与栈板连接 M12 力矩 <span>13N·m</span>；装配环节画蓝线标记、质检环节再次画蓝线确认',
+      '包装按《DWG-DEMO-02 结构件来料标识及包装规范》；栈板异物面积 <span>≤10mm×10mm</span>，发现及时去除',
       '机柜上下斜坡前需检验脚杯状态；产品变形会影响装配'
     ],
     impact:'影响机柜运输可靠性 / 来料异物允收',
-    ctrl:['是','是','是','/'], ref:'30026288_DRAEN · DKBA41249751 · 21013618_DRAEN'
+    ctrl:['是','是','是','/'], ref:'CAB-STR-02 · DWG-DEMO-03 · CAB-STR-01'
   },
   {
     id:'ground', no:'11', name:'总接地 / 打包附件', nav:'总接地 / 打包附件',
     zone:'机柜后侧下部 · 总接地点及附件绑扎区',
     scene:['EMS生产','供应商装配'], anchor:[0.22,-1.74,-1.38], n:[0,0,-1],
     checks:[
-      '打包附件 DKBA83065420、GB9074_4-88_M4X10_H、GB9074_13-88_M8X20，出货前在后侧总接地点实配检验螺纹有效性',
+      '打包附件 DWG-DEMO-16、GB9074_4-88_M4X10_H、GB9074_13-88_M8X20，出货前在后侧总接地点实配检验螺纹有效性',
       '所有打包附件装 PE 袋后，绑扎在图示区域',
-      '除特别说明外，所有沉头螺钉、螺纹销需做防松处理；运输加强件螺母条（DKBA61749229）沉头螺钉、栈板 GB951 沉头木螺钉不做防松',
+      '除特别说明外，所有沉头螺钉、螺纹销需做防松处理；运输加强件螺母条（DWG-DEMO-06）沉头螺钉、栈板 GB951 沉头木螺钉不做防松',
       '焊接压印仅作为焊接位置参考，不管控焊点尺寸；机加 / 熔模铸造件局部 C 角、圆角不全允收'
     ],
     impact:'影响打包附件安装 / EHS；螺纹不防松将导致振动松脱',
-    ctrl:['是','是','是','/'], ref:'21013618_DRAEN · DKBA61749229'
+    ctrl:['是','是','是','/'], ref:'CAB-STR-01 · DWG-DEMO-06'
   },
   {
     id:'label', no:'12', name:'标识与接口 · 条码 / 标牌 / 防静电', nav:'条码 / 标牌 / 防静电',
@@ -482,12 +482,12 @@ const PARTS = [
     scene:['EMS生产','一线安装'], anchor:[0.36,1.88,1.43], n:[0,0,1],
     checks:[
       '2101 供应商条码粘贴位置按图执行，文字方向不做管控',
-      '标牌安装接口按图管控（DKBA83062998）；检具以实配可安装螺钉为准',
+      '标牌安装接口按图管控（DWG-DEMO-15）；检具以实配可安装螺钉为准',
       '防静电手腕座接口通孔检验可通',
       '机柜内喷涂保护允许供应商自行增加压印；三级面允许增加焊接压印，打磨后定位压印允许不可见'
     ],
     impact:'来料一致性 / 标牌安装 / EHS',
-    ctrl:['是','是','是','是'], ref:'21013618_DRAEN · DKBA83062998'
+    ctrl:['是','是','是','是'], ref:'CAB-STR-01 · DWG-DEMO-15'
   }
 ];
 const PART_BY_ID = Object.fromEntries(PARTS.map(p=>[p.id,p]));

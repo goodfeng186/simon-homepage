@@ -193,7 +193,7 @@ async function act(id, kind) {
 }
 function askReject(id) { act(id, "reject"); }
 async function parseDemo() {
-  const r = await api("/ai/iqc/parse", "POST", { material_code: "93122427", material_name: "演示解析物料", version: "A", text: "内置示例" });
+  const r = await api("/ai/iqc/parse", "POST", { material_code: "MAT-DEMO-01", material_name: "演示解析物料", version: "A", text: "内置示例" });
   el("parseOut").textContent = JSON.stringify(r, null, 2);
 }
 async function chatDemo() {
