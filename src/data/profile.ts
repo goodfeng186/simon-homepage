@@ -448,57 +448,460 @@ export const PHOTO_WALL = [
   { src: './photos/paul-session-2.jpg', caption: { zh: '智能体系统架构研讨', en: 'Multi-Agent Architecture Workshop' } },
   { src: './photos/indoor-workshop.jpg', caption: { zh: '产线数字化方案深度对焦', en: 'Shop-Floor Digitalization Alignment' } },
   { src: './photos/office-team.jpg', caption: { zh: '东莞 · 深圳一线调研研讨', en: 'Dongguan & Shenzhen Fieldwork' } },
-  { src: './photos/team-thumbsup.jpg', caption: { zh: '阶段性里程碑团队合影', en: 'Milestone Team Photo' } },
-  { src: './photos/team-dinner.jpg', caption: { zh: '跨地域核心团队交流合影', en: 'Cross-Regional Team Gathering' } },
+  { src: './photos/team-thumbsup.jpg', caption: { zh: '深夜白板攻坚后的团队合影', en: 'Team After Late-Night Architecture Session' } },
+  { src: './photos/team-hands-up.jpg', caption: { zh: '核心团队共创并肩聚力', en: 'Core Team Co-Creation Alignment' } },
+  { src: './photos/team-dinner-thumbsup.jpg', caption: { zh: '多地核心专家深度聚首复盘', en: 'Cross-Site Experts Strategy Dinner' } },
+  { src: './photos/team-dinner-celebration.jpg', caption: { zh: '跨地域核心团队聚首欢庆时刻', en: 'Cross-Regional Team Celebration' } },
+];
+
+export interface QmsValueItem {
+  id: string;
+  title: BiText;
+  behavior: BiText;
+  mechanism: BiText;
+  cadence: BiText;
+}
+
+export interface QmsProblemItem {
+  code: string;
+  painTitle: BiText;
+  painDesc: BiText;
+  solutionTitle: BiText;
+  solutionDesc: BiText;
+}
+
+export const QMS_OS_IDENTITY = {
+  repoBadge: { zh: 'QMS-OS 可信质量中枢 · 团队纲领与工程实践', en: 'QMS-OS Trusted Quality Hub · Mission & Manifesto' },
+  whoWeAre: {
+    heading: { zh: '我们是谁', en: 'Who We Are' },
+    lead: {
+      zh: '一支跨越硅谷 AI 架构与中国制造一线的「质量扫地僧 × QMS-OS」实战共建团队',
+      en: 'A cross-border team uniting 20+ years of frontline factory quality mastery with Silicon Valley Agentic AI engineering.',
+    },
+    body: {
+      zh: '我们拒绝空谈概念的软件外包。核心成员既有扎根精密制造与通信供应链 23 年的六西格玛黑带、IQC/NPI 质量专家，也有曾任职顶尖高校科研与硅谷 SaaS/工业自动化系统的总架构师。我们把一线血泪教训与「人在环」多智能体工程融为一体，打造中国中型制造企业真正用得起、信得过、能自证清白的“第二套质量中枢”。',
+      en: 'We pair 23-year Six Sigma Black Belts and supply-chain quality leads with ex-Yale AI researchers and Silicon Valley industrial automation architects. Together we build QMS-OS — an evolvable, human-in-the-loop quality evidence operating system forged directly on real shop floors.',
+    },
+    positioningQuote: {
+      zh: '从“愿意上云”，到“敢把质量数据放到你的云上”—— 先做可信的质量运营闭环，再做“AI 只建议、人签字、系统留痕”的 AI 质量助手。',
+      en: 'From “willing to go cloud” to “trusting your cloud with mission-critical quality evidence”: build trusted closed-loop operations first, then human-signed AI assistance.',
+    },
+  },
+  mission: {
+    label: { zh: '团队使命 · MISSION', en: 'OUR MISSION' },
+    text: {
+      zh: '以可信、轻量、闭环的数字底座，堵住制造现场看不见的盲区与质量失血；让机器承担感知、计算与执行的速度，让人保留理解、判断、授权与责任的深度——渡己、渡人、渡产品。',
+      en: 'Plug hidden quality blind spots and shop-floor margin leaks with a trusted, closed-loop OS. Let machines carry speed while humans keep understanding, authorization, and accountability.',
+    },
+    litmusTest: {
+      zh: '唯一检验标准：「明天客户带着律师来查这条记录，它能自证清白吗？」',
+      en: 'Litmus Test: “If a customer brings an auditor tomorrow, can every record prove itself cleanly?”',
+    },
+  },
+  vision: {
+    label: { zh: '长远愿景 · VISION', en: 'OUR VISION' },
+    text: {
+      zh: '用高度可规模化、能启发与赋能他人的技术，让每一家制造企业都拥有透明、抗篡改、可进化的质量操作系统，帮助千万一线质量人从无尽“救火”中解放，活出专业价值与职业尊严。',
+      en: 'Empower manufacturers everywhere with transparent, tamper-evident, continuously learning quality operating systems — freeing frontline engineers from endless firefighting so they can build lasting professional dignity.',
+    },
+  },
+  covenantAxiom: {
+    zh: '「价值观若无强制机制，即是装饰。」—— 每条理念必须绑定可观察行为、证据账本与定期复盘门禁。',
+    en: '“A value with no enforcing mechanism is mere decoration.” — Every principle binds to observable evidence and review gates.',
+  },
+  values: [
+    {
+      id: 'ownership',
+      title: { zh: '彻底担当', en: 'Radical Ownership' },
+      behavior: { zh: '对自己主责域全权主动负责，不推诿、不等指令，每个需求挂具名责任人。', en: 'Own your domain end-to-end with zero finger-pointing; every deliverable carries a named owner.' },
+      mechanism: { zh: 'DACI 单一拍板人 + 季度 Rocks 完成率验证', en: 'Single DACI owner + Quarterly Rocks tracking' },
+      cadence: { zh: '季度硬门复盘', en: 'Quarterly Gate' },
+    },
+    {
+      id: 'trust',
+      title: { zh: '高信任 · 高透明', en: 'High Trust & Transparency' },
+      behavior: { zh: '不隐瞒、不粉饰、坏消息先讲；拒绝事后扯皮，一切重大决策先入账再执行。', en: 'Surface bad news early without spin; log critical decisions before execution.' },
+      mechanism: { zh: 'Handbook-first 原则 · 不可篡改审计链与决策日志', en: 'Handbook-first & immutable audit ledger' },
+      cadence: { zh: '每周同步对齐', en: 'Weekly Sync' },
+    },
+    {
+      id: 'courage',
+      title: { zh: '逆境勇气', en: 'Courage Under Fire' },
+      behavior: { zh: '面对产线僵局与客户稽核危机，先 D3 止血保护现场，不回避硬骨头问题。', en: 'Confront line crises directly: contain first (D3), never let hard defects pile up.' },
+      mechanism: { zh: 'IDS 硬问题清单追踪，拒绝积压超 2 个月', en: 'Tracked IDS blocker resolution' },
+      cadence: { zh: '月度专项清零', en: 'Monthly Purge' },
+    },
+    {
+      id: 'mission',
+      title: { zh: '使命对齐', en: 'Mission-Aligned' },
+      behavior: { zh: '不为短期噱头或纯财务算计偏离初心：先问「这是否真能帮一线降不良、提良率？」', en: 'Every roadmap choice asks first: does it genuinely eliminate shop-floor blind spots?' },
+      mechanism: { zh: '与使命冲突的伪需求一票否决', en: 'Mission alignment mutual check-in' },
+      cadence: { zh: '季度互评校验', en: 'Quarterly Check' },
+    },
+    {
+      id: 'human-in-loop',
+      title: { zh: '机制进化 · 人在环', en: 'Evolvable · Human-in-Loop' },
+      behavior: { zh: '相信机制大于善意：把踩过的坑写进规则引擎与 AI 防呆，但最终放行永远由人签字。', en: 'Good intentions fade; systems endure. Encode lessons into workflows while humans sign final releases.' },
+      mechanism: { zh: 'AI 只生成草稿/预警 · 终态只读 + 人工签署门禁', en: 'AI drafts & alerts only; immutable human sign-off' },
+      cadence: { zh: '每次迭代固化', en: 'Every Iteration' },
+    },
+  ] as QmsValueItem[],
+  whatWeSolve: [
+    {
+      code: '01',
+      painTitle: { zh: '质量事实散落多系统，追溯断链', en: 'Fragmented Data & Broken Traceability' },
+      painDesc: {
+        zh: '检验记录、不良品与改善单分散在 Excel、群聊、纸单和孤立系统里，出事后查不到完整来龙去脉。',
+        en: 'Facts scattered across spreadsheets, chat threads, paper slips, and siloed tools break traceability.',
+      },
+      solutionTitle: { zh: '统一「质量证据系统」与 16 域闭环', en: 'Unified Quality Evidence Hub (16 Modules)' },
+      solutionDesc: {
+        zh: '把 IQC 来料、制程 SPC、客诉 8D、客退流转、SCAR 整改、文控与校准收口成单源证据链（5W2H + 终态只读 + 哈希留痕）。',
+        en: 'Unifies IQC, SPC, 8D, Returns, SCAR, Document Control, and Calibration with immutable audit trails.',
+      },
+    },
+    {
+      code: '02',
+      painTitle: { zh: '外部价格内卷，内部千万级质量失血', en: 'Margin Compression & Hidden Quality Loss' },
+      painDesc: {
+        zh: '靠人治救火和事后抽检“挑质量”，漏检、返工与客诉索赔在看不见的地方持续吞噬工厂利润。',
+        en: 'Firefighting and downstream inspection let escapes, rework, and scrap silently drain factory profit.',
+      },
+      solutionTitle: { zh: 'AI 原生防错与实时 SPC 自动联动', en: 'AI Poka-Yoke & Real-Time SPC Closed-Loop' },
+      solutionDesc: {
+        zh: '8 条 WE/Nelson 判异 + Cpk 预警一触即发，自动拉起 D3 遏制与 NCR/SCAR，把 SAB 分级防呆钉在物理工位上。',
+        en: '8 SPC rules + Cpk alerts auto-trigger D3 containment and NCR/SCAR, anchoring SAB poka-yoke to every station.',
+      },
+    },
+    {
+      code: '03',
+      painTitle: { zh: '文件与现场“两张皮”，新人上手慢', en: 'SOP-to-Shop-Floor Drift & Skill Bottleneck' },
+      painDesc: {
+        zh: '几百页 SOP 与检验标准沉睡在文件夹，现场还在用旧版本或全靠老师傅经验口传心授。',
+        en: 'Controlled SOPs gather dust while operators rely on outdated files or tribal memory.',
+      },
+      solutionTitle: { zh: '3D 检验地图 × 水母神经图谱 × SIP 秒级生成', en: '3D Inspection Maps × Neural SOP × AI SIP' },
+      solutionDesc: {
+        zh: '图纸直出带 SAB 风险的 SIP 草稿（120 分钟压到 15 分钟），受控文件引用自动检测冲突并陪伴一线实时检索。',
+        en: 'Extract SIP drafts directly from drawings (120m to 15m), map SOP dependencies, and verify active revisions live.',
+      },
+    },
+    {
+      code: '04',
+      painTitle: { zh: '担心 AI 黑盒失控与企业数据泄密', en: 'AI Black-Box Risk & Data Trust Anxiety' },
+      painDesc: {
+        zh: '传统工业软件重而僵，通用大模型又不敢喂进敏感产线数据，担心 AI 越权擅自放行不合格品。',
+        en: 'Legacy eQMS is rigid, while unguarded LLMs raise IP leakage and unauthorized release concerns.',
+      },
+      solutionTitle: { zh: '多租户隔离 · 人在环（Human-in-the-Loop）', en: 'Tenant Isolation & Human-in-the-Loop' },
+      solutionDesc: {
+        zh: 'AI 只负责感知、检索与草拟建议，绝不越权批准；支持多租户严格隔离、一键完整导出反锁定，默认不跨企训练。',
+        en: 'AI drafts & flags risks; humans sign off every gate. Strict tenant isolation, one-click export, zero cross-tenant training.',
+      },
+    },
+  ] as QmsProblemItem[],
+  strategicPillars: [
+    { code: 'P1', title: { zh: '可信边界（地基）', en: 'Trusted Boundary' }, desc: { zh: '租户级隔离 · 不可篡改审计链 · 反锁定完整导出 · 四档灵活部署', en: 'Tenant isolation · Immutable hash audit · Anti-lock-in full export' } },
+    { code: 'P2', title: { zh: '闭环质量运营（第一价值）', en: 'Closed-Loop Ops' }, desc: { zh: '实时 SPC + NCR / 8D / CAPA / SCAR 端到端强闭环，满足严格审厂自证', en: 'Real-time SPC + NCR/8D/CAPA/SCAR end-to-end closure' } },
+    { code: 'P3', title: { zh: '开放工业生态（横向）', en: 'Open Ecosystem' }, desc: { zh: 'ERP / MES 无缝协同，日常群聊与移动表单伴随式触发，零额外填表负担', en: 'ERP/MES links + ambient capture from daily floor chats' } },
+    { code: 'P4', title: { zh: '可解释 AI 助手（后置乘数）', en: 'Explainable AI Copilot' }, desc: { zh: 'Cpk 概率预警 · 历史案例召回 · SIP/8D 智能草拟（全程可追溯署名）', en: 'Cpk alerts · Past-case recall · Audited SIP/8D drafting' } },
+  ],
+};
+
+export interface TeamVideoItem {
+  id: string;
+  src: string;
+  poster: string;
+  badge: BiText;
+  duration: string;
+  title: BiText;
+  subtitle: BiText;
+  highlights: BiText[];
+}
+
+export const TEAM_VIDEOS: TeamVideoItem[] = [
+  {
+    id: 'flagship-team-sys',
+    src: './videos/qms-ai-flagship.mp4',
+    poster: './photos/sys-355-3.jpg',
+    badge: { zh: '团队 × 系统 · 旗舰实景片', en: 'Team & System · Flagship' },
+    duration: '06:00',
+    title: { zh: 'QMS AI 核心团队与可进化智能体系统演示', en: 'QMS AI Core Team & Evolvable Agent System' },
+    subtitle: {
+      zh: '5 位跨国核心成员联合出镜，完整实演 AI Agent 首页、跨厂公平性趋势看板、多角色量化协同决策与一线极简拍照录入闭环。',
+      en: 'Introducing our 5 core builders alongside live walkthroughs of Agent Home, multi-plant fairness analytics, multi-role quantitative decisions, and rapid shop-floor intake.',
+    },
+    highlights: [
+      { zh: '五位实战专家与硅谷 AI 架构师全景介绍', en: '5 manufacturing & AI leaders introduced' },
+      { zh: '从单点看板演进为多智能体协同决策工作台', en: 'Multi-agent decision flow beyond static charts' },
+      { zh: '拍照+说话自动拆解 24 项结构化质量字段入库', en: 'Photo + voice auto-parsed into 24 fields' },
+    ],
+  },
+  {
+    id: 'pokayoke-promo',
+    src: './videos/ai-pokayoke-shotcraft.mp4',
+    poster: './photos/ui-iqc-arch.jpg',
+    badge: { zh: '系统理念 · 专家顾问团', en: 'Vision & Advisory · Promo' },
+    duration: '02:30',
+    title: { zh: 'AI 原生防错与止损系统：为什么建 & 顾问团阵容', en: 'AI Poka-Yoke & Loss Prevention: Why & Who' },
+    subtitle: {
+      zh: '直面制造企业“向外卷价格”与“向内堵失血”的战略抉择：用真实成本测算揭开千万级质量损失黑洞，展示跨界专家团打造 4 大引擎的过程。',
+      en: 'Exposing hidden annual quality loss black holes and presenting how our cross-disciplinary advisory team built 4 AI poka-yoke engines.',
+    },
+    highlights: [
+      { zh: '直观测算质量失败成本与防错止损 ROI', en: 'Hidden COQ breakdown & loss-prevention ROI' },
+      { zh: '硅谷架构 × 顶尖高校 AI × 精益六西格玛黑带联手', en: 'Silicon Valley × Top AI × Six Sigma Black Belts' },
+      { zh: '筑牢质量底盘，向内止损增效才有底气拓展市场', en: 'Stronger quality floor drives sustainable growth' },
+    ],
+  },
+  {
+    id: '8d-methodology',
+    src: './videos/8d-cocreate.mp4',
+    poster: './photos/team-dinner-thumbsup.jpg',
+    badge: { zh: '方法论共创 · 8D 实战', en: 'Methodology · 8D Practice' },
+    duration: '01:55',
+    title: { zh: '8D 闭环实战：质量扫地僧联合共创特辑', en: '8D Closed-Loop Field Playbook (Co-Created)' },
+    subtitle: {
+      zh: '拒绝形式主义填表！阐释 D0–D8「先止血遏制、再深挖根因、最后系统换骨」的实战脉络，传递“渡己、渡人、更渡产品”的团队信念。',
+      en: 'Rejecting superficial form-filling: D0–D8 field discipline ("contain first, diagnose root cause, re-architect the process").',
+    },
+    highlights: [
+      { zh: 'D3 紧急遏制与 D4 真因排查的核心分水岭', en: 'Critical split between D3 containment & D4 RCA' },
+      { zh: '把每次客诉改善沉淀成可防再发的组织规则', en: 'Turning complaints into permanent prevention' },
+    ],
+  },
+  {
+    id: 'quality-roles',
+    src: './videos/quality-roles-overview.mp4',
+    poster: './photos/ui-sab-pokayoke.jpg',
+    badge: { zh: '行业公益 · 质量认知赋能', en: 'Public Mission · Role Guide' },
+    duration: '03:15',
+    title: { zh: '制造业质量管理岗位全景：系统赋能千万质量人', en: 'Manufacturing Quality Roles Panorama' },
+    subtitle: {
+      zh: '来自「质量扫地僧」行业公益分享，全面梳理 IQC / IPQC / OQC / QE / SQE / QMS 体系岗位矩阵与双通道职业成长路径。',
+      en: 'Public educational guide mapping IQC, IPQC, OQC, QE, SQE, Lab & QMS career ladders to help engineers grow faster.',
+    },
+    highlights: [
+      { zh: '清晰定义来料/制程/出货/体系全链路职责边界', en: 'Clear responsibility matrix across all Q-roles' },
+      { zh: '践行“免费帮 10,000+ 人建立质量信仰”的社会初心', en: 'Open educational mission for the broader industry' },
+    ],
+  },
+];
+
+export interface SystemUiItem {
+  id: string;
+  category: 'agent' | 'twin3d' | 'field';
+  src: string;
+  tag: BiText;
+  title: BiText;
+  desc: BiText;
+  demoUrl?: string;
+}
+
+export const SYSTEM_UI_GALLERY: SystemUiItem[] = [
+  {
+    id: 'ui-neural-os',
+    category: 'agent',
+    src: './photos/sys-355-1.jpg',
+    tag: { zh: '水母神经网络 · 文控审计', en: 'Neural SOP · Audit' },
+    title: { zh: 'QMS OS 质量体系神经网络（水母与光）', en: 'QMS OS Quality Neural Panorama' },
+    desc: {
+      zh: '将 155 份受控规程、516 条引用链与 156 组双向共振关系可视化铺开，搭配 AI 审厂助手直接下钻条款冲突与 8D 案例。',
+      en: 'Maps 155 controlled documents and 516 live citation edges with an AI audit copilot to spot policy gaps before external audits.',
+    },
+    demoUrl: './systems/355-demo/neural-creator/index.html',
+  },
+  {
+    id: 'ui-npi-hub',
+    category: 'agent',
+    src: './photos/sys-355-2.jpg',
+    tag: { zh: '355 中枢 · 门禁入口', en: '355 Hub · Gate' },
+    title: { zh: '355 NPI 智能体协同中枢与多流程闭环', en: '355 NPI Agent Coordination Hub' },
+    desc: {
+      zh: '以「3 控制底座 · 5 业务流程 · 5 步循环」串联新物料认证、IQC 检验、制程停复线与文控受控，权限隔离可交互演练。',
+      en: 'Connects New Material Qualification, IQC, Line Stop/Release, and Document Control under one role-guarded multi-agent hub.',
+    },
+    demoUrl: './systems/355-demo/login.html',
+  },
+  {
+    id: 'ui-iqc-tower',
+    category: 'agent',
+    src: './photos/sys-355-3.jpg',
+    tag: { zh: 'IQC 控制塔 · 智能决策', en: 'IQC Tower · Decision' },
+    title: { zh: 'IQC 智能体全景控制塔（7 层架构）', en: 'IQC Agentic Control Tower' },
+    desc: {
+      zh: '左侧汇聚图纸/PEBS/历史缺陷输入，中间大脑完成风险定级与动态抽样派工，右侧触达 SQE 与检验员执行闭环。',
+      en: 'Unifies drawings, incoming lots, and defect history into risk-scored dynamic sampling dispatch and role-based closure.',
+    },
+    demoUrl: './demos/iqc-agent-architecture.html',
+  },
+  {
+    id: 'ui-qa-docs',
+    category: 'agent',
+    src: './photos/ui-355-neural.jpg',
+    tag: { zh: '体系 AI · 智能问答', en: 'QMS AI · Q&A' },
+    title: { zh: '受控文件智能问答与关联图谱工作台', en: 'Controlled Document AI Q&A Workbench' },
+    desc: {
+      zh: '一线随时自然语言查询文件升版、不合格隔离与 8D 闭环判定口径，回答直指现行有效受控条款并展示关系拓扑。',
+      en: 'Instant frontline natural-language guidance strictly grounded in active controlled SOPs and revision dependency graphs.',
+    },
+    demoUrl: './systems/355-demo/system-ai.html',
+  },
+  {
+    id: 'ui-sip-gen',
+    category: 'agent',
+    src: './photos/ui-355-sip.jpg',
+    tag: { zh: '图纸识读 · SIP 生成', en: 'CAD Read · SIP' },
+    title: { zh: '图纸 → SIP 检验计划智能生成工作台', en: 'Drawing-to-SIP Generation Workbench' },
+    desc: {
+      zh: 'AI 解析工程图纸特征并按标准模板组装检验项目草稿，低置信项亮黄挂起、关键风险需工程师人工审批方可生效。',
+      en: 'Extracts blueprint dimensions into structured SIP drafts with human-in-the-loop approval before releasing to the line.',
+    },
+    demoUrl: './demos/sip-generator.html',
+  },
+  {
+    id: 'ui-3d-cockpit',
+    category: 'twin3d',
+    src: './photos/ui-3d-cockpit.jpg',
+    tag: { zh: '3D 孪生 · 产线驾舱', en: '3D Twin · Cockpit' },
+    title: { zh: '3# 厂房 AIDC 集装箱总装数字孪生驾驶舱', en: 'AIDC Assembly 3D Digital Twin Cockpit' },
+    desc: {
+      zh: '86 个物理工位实时映射生产节拍、不良品区隔与异常停线红灯，质量早会可直接点击工位钉死异常根因。',
+      en: 'Real-time 3D shop-floor telemetry across 86 bays mapping live takt, quarantine zones, and instant station-level defect pinpointing.',
+    },
+    demoUrl: './demos/aidc-3d-cockpit.html',
+  },
+  {
+    id: 'ui-3d-sip',
+    category: 'twin3d',
+    src: './photos/ui-3d-sip.jpg',
+    tag: { zh: '3D 检验地图 · 立体防漏', en: '3D Map · Poka-Yoke' },
+    title: { zh: '机柜结构件 3D 质量检验地图（53 条控制点）', en: 'Cabinet 3D Quality Inspection Map' },
+    desc: {
+      zh: '彻底告别晦涩二维表格：把 12 处关键部位与 53 条检验重点直接锚定在 3D 结构模型上，精准标示漏检失效风险。',
+      en: 'Replaces flat inspection tables by pinning 53 quality checkpoints directly onto an interactive 3D CAD mesh with failure risk cues.',
+    },
+    demoUrl: './demos/sip-3d-map.html',
+  },
+  {
+    id: 'ui-sab-arch',
+    category: 'twin3d',
+    src: './photos/ui-sab-pokayoke.jpg',
+    tag: { zh: '355 × SAB · 方法论底座', en: '355 × SAB · Architecture' },
+    title: { zh: '“355”框架下 NPI 与 SAB 分级防呆架构图', en: '"355" Framework & SAB Poka-Yoke Model' },
+    desc: {
+      zh: '把“感知→内容生成→风险判断→任务编排→受控执行→验证→沉淀”横向能力嵌进五大业务主线，让结果自动回写控制底座。',
+      en: 'Embeds 7 horizontal agent capabilities across 5 NPI workflows with automated feedback writing back into controlled baselines.',
+    },
+    demoUrl: './demos/sab-poka-yoke.html',
+  },
+  {
+    id: 'ui-wps-board',
+    category: 'field',
+    src: './photos/sys-wps.jpg',
+    tag: { zh: '工厂实景 · 轻量化闭环', en: 'Shop Floor · Light QMS' },
+    title: { zh: 'A 厂区质量日报看板（WPS 多维表实时闭环）', en: 'Plant A Daily Quality Closure Dashboard' },
+    desc: {
+      zh: '零重资产包袱即可在多车间落地的轻量化质量闭环看板，实时跟踪 Open/Ongoing/Close 状态并自动触发未回复提醒。',
+      en: 'Lightweight multi-workshop daily closure board tracking Open/Closed ratios, top defect Paretos, and automated escalation.',
+    },
+    demoUrl: 'https://www.kdocs.cn/l/cp0oiLGVMuTA',
+  },
+  {
+    id: 'ui-aitqm-app',
+    category: 'field',
+    src: './photos/sys-aitqm.jpg',
+    tag: { zh: '行业普惠 · 品质道场', en: 'Open Tools · aitqm.cn' },
+    title: { zh: '品质道场 AI 工具集（10 项一线实用质量工具）', en: 'AITQM Quality AI Mobile Toolbox' },
+    desc: {
+      zh: '面向全国制造业同行的公益与实战工具箱：覆盖 8D 闭环助手、QCC 报告、SPC 能力分析及钣金/SMT/螺钉等场景排故。',
+      en: 'Publicly accessible mobile quality toolbox featuring 8D Closure Helper, QCC, SPC analyzer, and domain troubleshooting guides.',
+    },
+    demoUrl: 'https://www.aitqm.cn',
+  },
 ];
 
 export const TEAM_MEMBERS = [
   {
     name: { zh: '肖玉丰（Simon / 丰哥）', en: 'Simon Xiao' },
     role: { zh: '质量管理专家 · 数字化转型负责人', en: 'Quality Expert · Digital Transformation' },
+    domain: { zh: '质量实战 × 数字化架构', en: 'Quality × Digital Lead' },
     location: { zh: '广东东莞', en: 'Dongguan' },
-    bio: { zh: '23 年制造业质量实战，CAQ 六西格玛黑带，「质量扫地僧」主理人。', en: '23 yrs in manufacturing quality, CAQ Black Belt.' },
+    bio: { zh: '23 年制造业质量实战，CAQ 六西格玛黑带，「质量扫地僧」主理人，主导 355 框架与零缺陷体系落地。', en: '23 yrs in manufacturing quality, CAQ Six Sigma Black Belt, creator of Master Sweeper of Quality.' },
   },
   {
-    name: { zh: '赵伟', en: 'Wei Zhao' },
-    role: { zh: 'CEO · 负责业务', en: 'CEO · Business' },
-    location: { zh: '中国', en: 'China' },
-    bio: { zh: '统筹商业化战略、客户拓展与产业生态合作。', en: 'Leads business strategy & enterprise partnerships.' },
+    name: { zh: '赵伟（David Zhao）', en: 'David Wei Zhao' },
+    role: { zh: 'CEO · 业务与全生态总架构', en: 'CEO · Strategy & QMS Ecology' },
+    domain: { zh: '战略业务 × 领域建模', en: 'Business & Domain Spec' },
+    location: { zh: '中国广东', en: 'Guangdong' },
+    bio: { zh: '统筹 QMS-OS 商业化战略、行业标准共创与产研生态合作，深耕精密制造质量运营体系。', en: 'Leads commercialization, manufacturing partnerships, and QMS domain operational frameworks.' },
   },
   {
     name: { zh: 'Alex J.', en: 'Alex J.' },
-    role: { zh: 'CTO · 系统总架构', en: 'CTO · Chief Architect' },
-    location: { zh: '温哥华 / 硅谷', en: 'Vancouver / SF Bay' },
-    bio: { zh: '中大校友，十余年挚友；SaaS、智能体 AI 与工业自动化创业背景。', en: 'SYSU alumnus; SaaS, Agentic AI & industrial automation leader.' },
+    role: { zh: 'CTO · 首席智能体系统架构师', en: 'CTO · Chief Architect' },
+    domain: { zh: '硅谷架构 × 工业自动化', en: 'Agentic & Industrial Architecture' },
+    location: { zh: '硅谷 / 温哥华', en: 'SF Bay / Vancouver' },
+    bio: { zh: '十余年 SaaS、多智能体 AI 与工业自动化创业经验，主导 QMS-OS 多租户安全与可进化工作流底座。', en: 'Veteran SaaS, Agentic AI & industrial automation builder leading QMS-OS workflow architecture.' },
   },
   {
     name: { zh: '吴嘉亮（Paul Jialiang Wu）', en: 'Paul Jialiang Wu, Ph.D.' },
-    role: { zh: 'AI 架构师', en: 'AI Architect' },
+    role: { zh: '联合创始人 · AI 架构师', en: 'Co-Founder · AI Architect' },
+    domain: { zh: 'AI 算法 × 证据闭环引擎', en: 'AI Engineering & Governance' },
     location: { zh: '硅谷', en: 'Silicon Valley' },
-    bio: { zh: '中大数学系，佐治亚理工博士，前耶鲁计算免疫学研究员，主导多智能体架构。', en: 'SYSU Math, Georgia Tech Ph.D., ex-Yale researcher; multi-agent architect.' },
+    bio: { zh: '中大数学系，佐治亚理工博士，前耶鲁科研人员；主导 QMS-OS 状态飞轮、SPC 引擎与可执行宪章设计。', en: 'SYSU Math, Georgia Tech Ph.D., ex-Yale researcher; architects QMS-OS closed-loop flywheel & Copilot.' },
     link: 'https://agentic-portfolio-lovat.vercel.app/',
   },
   {
     name: { zh: '刘伟', en: 'Wei Liu' },
-    role: { zh: '质量管理专家', en: 'Quality Expert' },
-    location: { zh: '广东', en: 'Guangdong' },
-    bio: { zh: '深耕头部供应链与制程质量工程，负责业务规则验证。', en: 'Supply chain & process quality engineering veteran.' },
+    role: { zh: '供应链质量管理专家', en: 'Supply Chain Quality Expert' },
+    domain: { zh: '供方质量 × 业务规则验证', en: 'SCAR & Process Validation' },
+    location: { zh: '中国广东', en: 'Guangdong' },
+    bio: { zh: '深耕头部制造业供应链与制程质量工程，负责 SCAR、IQC 抽样转移与现场防呆业务规则严苛校验。', en: 'Supply chain & process quality veteran validating SCAR, IQC switching rules, and shop-floor poka-yoke.' },
   },
   {
     name: { zh: '李沅晋', en: 'Yuanjin Li' },
-    role: { zh: 'AI 研发成员', en: 'AI Engineering' },
+    role: { zh: 'AI 研发工程师', en: 'AI Engineering' },
+    domain: { zh: '智能体原型 × 数据链路', en: 'Agent Prototypes' },
     location: { zh: 'UC Berkeley', en: 'UC Berkeley' },
-    bio: { zh: '加州大学伯克利分校在读，协助推进智能体原型研发。', en: 'UC Berkeley student collaborating on AI agent prototypes.' },
+    bio: { zh: '加州大学伯克利分校背景，协助推进智能体原型开发、前端交互体验与多源数据解析实验。', en: 'UC Berkeley contributor advancing AI agent prototypes and interactive UI experiments.' },
   },
   {
     name: { zh: '许琳', en: 'Lin Xu' },
-    role: { zh: '运营与协作支持', en: 'Operations' },
+    role: { zh: '团队运营与内容协作支持', en: 'Operations & Community' },
+    domain: { zh: '共创协同 × 行业内容', en: 'Ops & Content Support' },
     location: { zh: '中国', en: 'China' },
-    bio: { zh: '负责团队日常线上协作与内容运营支持。', en: 'Supports online operations & coordination.' },
+    bio: { zh: '统筹团队日常研发协作节奏、科普视频共创排期与「质量扫地僧」全网公益内容传播。', en: 'Coordinates R&D team cadence, educational video co-creation, and community outreach.' },
   },
 ];
 
 export const RESEARCH_REPORTS = [
+  {
+    id: 'qms-10x-covenant',
+    tag: { zh: '开源底座 · QMS-OS v2', en: 'QMS-OS · Architecture & Covenant' },
+    date: '2026-11',
+    title: { zh: 'QMS-OS 可信质量中枢与可执行创始人宪章', en: 'QMS-OS Trusted Hub & Executable Covenant' },
+    coreQuote: {
+      zh: '“把愿景与价值观写成有证据信号、有节奏、有门禁的可执行契约；把每条质量记录建成在审厂与追责时能自证清白的证据链。”',
+      en: '“Encode values into verifiable evidence gates, and build every quality record to stand up cleanly under legal or customer audit.”',
+    },
+    sections: [
+      {
+        heading: { zh: '一、16 模块融合统一「质量事件」飞轮', en: '1. 16 Modules → Unified Quality Flywheel' },
+        points: [
+          { zh: 'FastAPI 异步 + Vue 3 + PostgreSQL 多租户隔离（company_id 强过滤），覆盖 IQC/IPQC/OQC、SPC、8D 客诉、7 段客退、SCAR、文控与仪器校准。', en: 'Multi-tenant FastAPI + Vue 3 + PostgreSQL covering IQC/IPQC/OQC, SPC, 8D, SCAR, Docs, and Calibration.' },
+          { zh: '原生实时 SPC 引擎（8 条 WE/Nelson 规则 + Cpk 预警）自动拉起 D3 临时遏制、NCR 与 SCAR 闭环，拒绝“只告警不拦截”。', en: 'Native 8-rule SPC & Cpk engine auto-spawns D3 containment, NCR, and SCAR drafts.' },
+          { zh: '终态只读 + 不可篡改审计账本：AI 只做建议与草稿（Copilot 只读演示），关键审批 100% 由具名工程师签字确认。', en: 'Immutable terminal states and audited human-signed approvals for every AI-drafted action.' },
+        ],
+      },
+      {
+        heading: { zh: '二、创始人宪章与治理门禁机制', en: '2. Executable Covenant & Governance Gates' },
+        points: [
+          { zh: '彻底担当 · 高信任透明 · 逆境勇气 · 使命对齐 · 持续成长五大准则全部绑定 ledger 决策记录与季度硬门复盘。', en: 'Five core values bound directly to ledger decision logs and quarterly mutual sign-off gates.' },
+          { zh: '坚持声誉高于短期利润与“反锁定”数据主权：默认不跨租户训练 AI，客户可随时一键完整导出全部质量数据。', en: 'Strict data sovereignty: zero cross-tenant AI training by default and full one-click ZIP export.' },
+        ],
+      },
+    ],
+  },
   {
     id: 'qms-os',
     tag: { zh: '研究报告 v1.0', en: 'Report v1.0' },

@@ -117,6 +117,14 @@ export default function App() {
     shots: { src: string; label: { zh: string; en: string } }[];
     idx: number;
   } | null>(null);
+  const applyTheme = (nextTheme: ThemeMode) => {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', nextTheme);
+    if (nextTheme === 'light') root.classList.remove('dark');
+    else root.classList.add('dark');
+    setTheme(nextTheme);
+  };
+
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
@@ -253,7 +261,7 @@ export default function App() {
               {THEMES.map((th) => (
                 <button
                   key={th.id}
-                  onClick={() => setTheme(th.id)}
+                  onClick={() => applyTheme(th.id)}
                   title={t(th.label)}
                   aria-label={t(th.label)}
                   className={`flex items-center justify-center gap-1.5 px-1.5 sm:px-2 py-1 min-w-[26px] min-h-[26px] rounded-full text-[11px] font-medium transition-all cursor-pointer ${
